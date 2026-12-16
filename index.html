@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Hilgers, Smart Power</title>
+<meta name="description" content="Smart Power GmbH: maßgeschneiderte Fachsoftware und Digitalisierung. Michael Hilgers.">
+<style>
+  :root { --bg:#f6f4ef; --ink:#16181b; --muted:#5d636b; --line:#d9d5cc; --accent:#0d5c4a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111315; --ink:#f1efe9; --muted:#a2a8af; --line:#2b2f33; --accent:#6fd0b4; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; min-height: 100vh;
+    padding: clamp(24px, 6vw, 72px); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  header b { color: var(--ink); font-weight: 600; }
+  main { margin: auto 0; max-width: 46rem; padding: 12vh 0; }
+  h1 { font-size: clamp(2.4rem, 7.5vw, 5rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 650; }
+  h1 span { color: var(--accent); display: block; }
+  .lead { margin-top: 1.6rem; font-size: clamp(1.05rem, 2.1vw, 1.3rem); color: var(--muted); max-width: 34rem; }
+  .name { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-weight: 600; display: flex; align-items: center; gap: 1rem; }
+  .stage { margin: auto 0; padding: 6vh 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+  .stage main { margin: 0; padding: 0; }
+  .portrait { margin: 0; justify-self: end; width: 100%; max-width: 25rem; }
+  .portrait img { display: block; width: 100%; aspect-ratio: 2 / 3; max-height: 74vh; object-fit: cover; object-position: 50% 30%; border-radius: 18px; box-shadow: 0 30px 60px -35px rgba(0,0,0,.45); }
+  @media (max-width: 760px) {
+    .stage { grid-template-columns: 1fr; padding: 4vh 0; }
+    .portrait { display: none; }
+    .stage .name .mini { display: block; }
+    .name { align-items: center; margin-top: 2.2rem; }
+  }
+  .name .mini { display: none; width: 104px; height: 136px; flex: none; border-radius: 14px; object-fit: cover; object-position: 50% 32%; }
+  .name small { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
+  .links { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .links a {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem;
+    border: 1px solid var(--ink); border-radius: 999px; color: var(--ink);
+    text-decoration: none; font-weight: 550; transition: background .2s, color .2s;
+  }
+  .links a.primary, .links a:hover, .links a:focus-visible { background: var(--ink); color: var(--bg); }
+  .links a.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  footer { font-size: .82rem; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    main > * { opacity: 0; transform: translateY(12px); animation: in .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    main > *:nth-child(2) { animation-delay: .12s; }
+    main > *:nth-child(3) { animation-delay: .24s; }
+    main > *:nth-child(4) { animation-delay: .36s; }
+    @keyframes in { to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+  <header><b>Smart Power</b> · Ostbelgien</header>
+
+  <div class="stage">
+  <main>
+    <h1>Ihr Problem.<span>Meine Lösung.</span></h1>
+    <p class="lead">Ich entwickle Fachsoftware, verbinde Ihre Programme über Schnittstellen und baue KI dort ein, wo sie Arbeit abnimmt. Vom ersten Gespräch bis zum laufenden Betrieb.</p>
+    <p class="name"><img class="mini" src="profil.jpg" alt="Michael Hilgers"><span>Michael Hilgers<small>Softwareentwicklung, Digitalisierung und KI-Integration</small></span></p>
+    <nav class="links" aria-label="Kontakt">
+      <a class="primary" href="mailto:info@smart-power.be">info@smart-power.be</a>
+      <a href="https://www.linkedin.com/in/michael-hilgers-6354a4143/" rel="me noopener">LinkedIn</a>
+    </nav>
+  </main>
+  <figure class="portrait"><img src="profil.jpg" alt="Michael Hilgers am Schreibtisch, lächelnd"></figure>
+  </div>
+
+  <footer>
+    Smart Power GmbH · Mühlenweg 11, 4780 St. Vith, Belgien · Unternehmensnummer BE 0777.644.149 · <a href="mailto:info@smart-power.be" style="color:inherit">info@smart-power.be</a>
+  </footer>
+</body>
+</html>
