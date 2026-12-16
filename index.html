@@ -47,6 +47,12 @@
   .links a.primary, .links a:hover, .links a:focus-visible { background: var(--ink); color: var(--bg); }
   .links a.primary:hover { background: var(--accent); border-color: var(--accent); }
   .links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 88px); padding: clamp(32px, 6vh, 64px) 0; margin-bottom: clamp(32px, 6vh, 64px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .work h2 { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 1.1rem; }
+  .work ul { list-style: none; padding: 0; display: grid; gap: .7rem; }
+  .work li { padding-left: 1.1rem; position: relative; max-width: 32rem; }
+  .work li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  @media (max-width: 760px) { .work { grid-template-columns: 1fr; } }
   footer { font-size: .82rem; color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) {
     main > * { opacity: 0; transform: translateY(12px); animation: in .7s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -72,6 +78,28 @@
   </main>
   <figure class="portrait"><img src="profil.jpg" alt="Michael Hilgers am Schreibtisch, lächelnd"></figure>
   </div>
+
+  <section class="work" aria-label="Arbeiten">
+    <div>
+      <h2>In den letzten Jahren gebaut</h2>
+      <ul>
+        <li>Projekt- und Auftragsverwaltung für den Holzbau, von der Anfrage bis zur Montage</li>
+        <li>Planung von Fertigung, Transport und Montage, mit App für die Baustelle</li>
+        <li>Schnittstellen zu CAD, Buchhaltung und Dokumentenablage</li>
+        <li>Auswertungen für Vertrieb und Finanzen</li>
+        <li>Websites mit eigenem Pflegesystem</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Aktuell mit KI</h2>
+      <ul>
+        <li>Assistenten, die auf Firmendaten zugreifen und Fragen dazu beantworten</li>
+        <li>Posteingang, der Mails und Anhänge vorsortiert und ablegt</li>
+        <li>Bilder und Filme von Gebäuden direkt aus dem CAD-Modell</li>
+        <li>Softwareentwicklung mit KI-Agenten, dadurch kürzere Wege von der Idee zum Betrieb</li>
+      </ul>
+    </div>
+  </section>
 
   <footer>
     Smart Power GmbH · Mühlenweg 11, 4780 St. Vith, Belgien · Unternehmensnummer BE 0777.644.149 · <a href="mailto:info@smart-power.be" style="color:inherit">info@smart-power.be</a>
