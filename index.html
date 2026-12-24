@@ -3,16 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michael Hilgers, Smart Power</title>
-<meta name="description" content="Michael Hilgers, Smart Power GmbH in St. Vith: Fachsoftware, Websites, Schnittstellen und KI für Betriebe.">
+<title>Softwareentwickler, Websites und KI in St. Vith | Michael Hilgers, Smart Power</title>
+<meta name="description" content="Michael Hilgers, Smart Power GmbH in St. Vith: Digitalisierung nach Maß für Betriebe in Ostbelgien und Luxemburg mit Fachsoftware, Websites, Schnittstellen und KI.">
+<link rel="canonical" href="https://smart-power.be/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_BE">
+<meta property="og:url" content="https://smart-power.be/">
+<meta property="og:site_name" content="Smart Power">
+<meta property="og:title" content="Michael Hilgers, Smart Power">
+<meta property="og:description" content="Digitalisierung nach Maß für Betriebe in Ostbelgien und Luxemburg: Fachsoftware, Websites, Schnittstellen und KI.">
+<meta property="og:image" content="https://smart-power.be/linkvorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Hilgers, Smart Power, St. Vith">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/archivo.css">
 <style>
-  :root {
+  :root { --weich: cubic-bezier(.2, .7, .2, 1);
     /* Aufbau: heller Grund, breite Überschrift links, kleines Porträt mit Namen rechts daneben.
-       Darunter die Arbeiten als Zeilen mit kräftigen Linien. Grün nur als Akzent:
+       Darunter die Leistungen als sechs Kacheln. Grün nur als Akzent:
        zweite Zeile der Überschrift, Hauptknopf, Verweise. */
-    --bg: #f1f4f2;
+    --grund: #fff;   /* Kopf, Praxis, Über mich */
+    --bg: #ecf1ee;   /* Leistungen, Arbeitsweise */
     --ink: #121916;
     --muted: #55625c;
     --text: #3f4944;
@@ -20,14 +36,17 @@
     --line: #d2dad6;
     --green: #0d5c4a;
     --green-deep: #094436;
+    --hell: #b9c6c0;
     --font: "Archivo", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --luft: clamp(44px, 5.6vw, 76px); /* gleicher Abstand oben und unten in jedem Abschnitt */
     --pad: clamp(20px, 4.4vw, 60px);
+    --spalt: clamp(16px, 1.8vw, 24px); /* ein Spaltenabstand für alle Dreierreihen, damit die Kanten fluchten */
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; }
   ::selection { background: var(--green); color: #fff; }
   body {
-    background: var(--bg); color: var(--ink);
+    background: var(--grund); color: var(--ink);
     font-family: var(--font); font-size: 1.0625rem; line-height: 1.55;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-wrap: break-word;
   }
@@ -37,11 +56,15 @@
   .nb { display: inline-block; max-width: 100%; }
   .wide { font-stretch: 118%; font-weight: 700; letter-spacing: -.02em; }
 
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 22px 0; }
-  .top b { font-size: 1.0625rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 16px; padding-block: 22px 0; }
+  .leist p, .leist h3 { hyphens: manual; overflow-wrap: break-word; }
+  .top b { font-size: 1.1875rem; }
+  .marke { display: inline-flex; align-items: center; gap: 10px; }
+  .marke svg { flex: none; width: 25px; height: auto; fill: var(--green); }
   .top p { display: flex; gap: 24px; color: var(--muted); font-size: .9375rem; }
-  .top a { color: var(--ink); font-weight: 500; text-decoration: none; }
-  .top a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .top a { padding-block: 11px; margin-block: -11px; color: var(--ink); font-weight: 500; text-decoration: none; }
+  .top a { text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color .15s, color .12s; }
+  .top a:active { color: var(--green); }
 
   .hero {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr;
@@ -50,61 +73,262 @@
     padding-block: clamp(28px, 6vh, 64px) clamp(40px, 7vh, 72px);
   }
   .h-box { grid-area: h; container-type: inline-size; }
-  h1 { font-size: min(7.1vw, 6.5rem); font-size: min(10.7cqi, 6.5rem); line-height: 1; white-space: nowrap; }
+  h1 { font-size: min(7.32vw, 6.24rem); font-size: min(11.00cqi, 6.24rem); line-height: 1; white-space: nowrap; }
   h1 span { color: var(--green); }
+  .fuer { margin-bottom: clamp(10px, 1.6vw, 20px); color: var(--green); font-size: clamp(1rem, 1.4vw, 1.1875rem); font-weight: 600; line-height: 1.35; }
   .lead { grid-area: lead; margin-top: clamp(18px, 3vh, 28px); max-width: 31em; text-wrap: pretty; font-size: clamp(1.125rem, 1.55vw, 1.3125rem); line-height: 1.48; }
   .act { grid-area: act; align-self: start; margin-top: clamp(22px, 3.6vh, 32px); display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
     display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.6rem;
     border: 1.5px solid var(--ink); border-radius: 4px; color: var(--ink);
-    font-weight: 600; text-decoration: none; transition: background .15s, color .15s, border-color .15s;
+    font-weight: 600; text-decoration: none; transition: background .15s, color .15s, border-color .15s, transform .12s;
   }
-  .btn:hover { background: var(--ink); color: #fff; }
   .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
-  .btn.primary:hover { background: var(--green-deep); border-color: var(--green-deep); }
   .btn.quiet { border-color: var(--edge); font-weight: 500; }
-  .btn.quiet:hover { border-color: var(--ink); }
-  .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 5px; }
-  .link:hover { color: var(--green); }
+  .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 5px; transition: text-decoration-color .15s, transform .12s; }
 
   /* Porträt klein, mit Namen als Bildunterschrift */
   .person { grid-area: person; margin: clamp(6px, 1.25vw, 16px) 0 0; width: clamp(10.5rem, 15.6vw, 13.75rem); }
-  .person img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; }
+  .person img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
   .person figcaption { margin-top: 14px; min-width: 0; }
   .person b { display: block; font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
   .person small { display: block; margin-top: 4px; color: var(--text); font-size: .9375rem; line-height: 1.4; }
 
-  /* Arbeiten */
-  .row {
-    display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px);
-    padding-block: clamp(26px, 3.6vw, 40px); border-top: 2px solid var(--ink);
+  .person .jahre { margin-top: 6px; color: var(--ink); font-weight: 500; line-height: 1.3; }
+
+  /* Leistungen: Karten mit Symbolen */
+  .leist, .praxis, .arbeit, .ueber { padding-block: var(--luft); }
+  /* Abschnitte wechseln den Grund; die Farbe läuft über die ganze Fensterbreite */
+  .leist, .arbeit { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+  .leist > h2, .ueber h2, .arbeit h2, .kontakt h2, .praxis h2 { font-size: clamp(1.625rem, 2.8vw, 2.25rem); line-height: 1.12; }
+  .leist ul { list-style: none; padding: 0; margin-top: clamp(20px, 2.4vw, 30px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spalt); }
+  .leist li { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: clamp(20px, 2vw, 28px); }
+  .leist svg { display: block; width: 30px; height: 30px; fill: none; stroke: var(--green); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .leist h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+  .leist li p { grid-column: 1 / 3; align-self: start; margin-top: 12px; color: var(--text); text-wrap: pretty; }
+
+  /* Fenster „Mehr erfahren“ */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .leist li { position: relative; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .mehr { grid-column: 1 / 3; justify-self: start; margin: 0 0 -10px; padding: 14px 0 0; min-height: 44px; border: 0; background: none; color: var(--green); font: inherit; font-weight: 600; text-decoration: underline transparent; text-underline-offset: 4px; cursor: pointer; transition: text-decoration-color .15s; }
+  .mehr::after { content: ""; display: inline-block; width: 11px; height: 11px; margin-left: 9px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+  .mehr[hidden] { display: none; }
+  .mehr:focus-visible, .zu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  dialog { width: min(100% - 2 * var(--pad), 600px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 6px; background: #fff; color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: rgb(18 25 22 / .6); }
+  .fenster { padding: clamp(24px, 4vw, 44px); }
+  .fenster h2 { padding-right: 52px; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
+  .fenster p { margin-top: 14px; color: var(--text); text-wrap: pretty; }
+  .fenster ul { list-style: none; padding: 0; margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .fenster li { position: relative; padding-left: 22px; color: var(--text); }
+  .fenster li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .fenster .frage { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 22px 0 -14px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .frage .link { min-width: 0; overflow-wrap: anywhere; color: var(--green); }
+  .zu { position: sticky; top: 10px; z-index: 1; float: right; display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px 0 0; padding: 0; border: 0; border-radius: 4px; background: var(--bg); color: var(--ink); cursor: pointer; transition: background .15s; }
+  .zu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .vor { max-width: 38em; margin-top: 12px; color: var(--text); text-wrap: pretty; }
+  .gruppe { margin-top: 32px; }
+  .gruppe + .gruppe { margin-top: 44px; }
+  .gruppe h3 { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 1.1875rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+  .gruppe h3 svg { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--green); fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .praxis details { border-bottom: 1px solid var(--line); }
+  .praxis summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; padding-block: 14px; cursor: pointer; list-style: none; transition: color .15s; }
+  .praxis summary::-webkit-details-marker { display: none; }
+  .praxis summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--green), var(--green)) center / 100% 2px no-repeat, linear-gradient(var(--green), var(--green)) center / 2px 100% no-repeat; }
+  .praxis details[open] summary::after { background-size: 100% 2px, 0 0; }
+  .praxis h4 { min-width: 0; text-wrap: balance; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+  .kopf { display: none; }
+  .inhalt { padding-block: 4px 26px; }
+  .wandel { display: grid; gap: 10px; }
+  .wandel > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; }
+  .wandel dt { font-weight: 600; line-height: 1.4; color: var(--muted); }
+  .wandel dd { margin-top: 4px; color: var(--text); text-wrap: pretty; }
+  .wandel .neu { background: var(--bg); border-color: var(--bg); }
+  .wandel .neu dt { color: var(--green); }
+  .wandel .neu dd { color: var(--ink); }
+  .wandel .weiter { margin: 4px 0 -10px; }
+  .wandel .weiter .link { color: var(--green); }
+  .weiter .nb { display: inline; white-space: nowrap; }
+  #ki-brain-aufbau { scroll-margin-top: 16px; }
+  .wandel .nutzen { position: relative; padding: 10px 18px 0 46px; border: 0; }
+  .wandel .nutzen::before { content: ""; position: absolute; left: 21px; top: 14px; width: 8px; height: 14px; border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .wandel .nutzen dt, .wandel .nutzen dd { color: var(--ink); }
+  .wandel .nutzen dd { max-width: 38em; }
+  .leit { max-width: 38em; margin-bottom: 16px; color: var(--ink); text-wrap: pretty; }
+  .praxis summary:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .arbeit ol, .arbeit ul { list-style: none; padding: 0; }
+  .arbeit h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+  .arbeit li p { margin-top: 8px; max-width: 34em; color: var(--text); text-wrap: pretty; }
+  /* Ablauf: vier Schritte an einer Linie, schmal senkrecht, breit waagerecht */
+  .ablauf { counter-reset: schritt; margin-top: 28px; }
+  .ablauf li { counter-increment: schritt; position: relative; min-height: 44px; padding: 9px 0 28px 62px; }
+  .ablauf li::before { content: counter(schritt); position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; font-size: 1.125rem; font-weight: 700; line-height: 1; }
+  .ablauf li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #b3c4bc; }
+  .arbeit .zusagen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px var(--spalt); margin-top: 8px; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .zusagen li { position: relative; padding-left: 30px; }
+  .zusagen li::before { content: ""; position: absolute; left: 5px; top: 3px; width: 8px; height: 14px; border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .arbeit .zusagen h3 { font-size: 1.0625rem; }
+  @media (min-width: 44em) {
+    .arbeit .zusagen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  .row h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.12; text-wrap: balance; }
-  .row ul { list-style: none; padding: 0; margin-top: -13px; }
-  .row li { padding: 13px 0 14px; border-bottom: 1px solid var(--line); font-size: 1.125rem; line-height: 1.5; color: var(--text); }
-  .row li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .row li b { color: var(--ink); font-weight: 650; }
-  .row li a { color: var(--green); font-weight: 650; text-underline-offset: 4px; }
-  .row li a:hover { color: var(--green-deep); text-decoration-thickness: 2px; }
+  @media (min-width: 44em) and (max-width: 64em) {
+    /* Häkchen vor dem Titel, Text darunter bündig; Titel und Texte liegen spaltenweise auf einer Höhe */
+    .arbeit .zusagen { row-gap: 0; }
+    .zusagen li { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding: 0; }
+    .arbeit .zusagen h3 { padding-left: 28px; }
+  }
+  @media (min-width: 64.01em) {
+    .ablauf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spalt); margin-top: 32px; }
+    .ablauf li { padding: 64px 12px 0 0; }
+    .ablauf li:not(:last-child)::after { left: 44px; right: calc(-1 * var(--spalt)); top: 21px; bottom: auto; width: auto; height: 2px; }
+    .arbeit .zusagen { margin-top: 40px; }
+  }
+  .paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(40px, 6vw, 88px); }
+  .weg { margin-top: clamp(12px, 1.6vw, 18px); max-width: 34em; color: var(--text); font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+  .kontakt { display: flex; flex-direction: column; align-items: flex-start; margin-block: var(--luft); padding: clamp(26px, 3vw, 40px); border-radius: 6px; background: var(--green); color: #fff; }
+  .kontakt > * { max-width: 100%; }
+  .kontakt .weg { color: #fff; }
+  .kontakt .btn { background: #fff; border-color: #fff; }
+  .wege { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: auto; }
+  .wege .link { min-width: 0; overflow-wrap: anywhere; }
+  .kontakt .weg { margin-bottom: clamp(24px, 2.6vw, 34px); }
+  .kontakt a:focus-visible { outline-color: #fff; }
 
-  .contact { container-type: inline-size; padding-block: clamp(36px, 5.4vw, 68px); border-top: 2px solid var(--ink); }
-  .contact h2 { font-size: clamp(1.875rem, 4.3vw, 3.5rem); font-size: clamp(1.875rem, 5.2cqi, 3.75rem); line-height: 1.03; text-wrap: balance; }
-  .contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-top: clamp(18px, 2.6vw, 30px); }
-  .contact .mail { display: inline-block; padding-block: 8px; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 650; text-decoration-thickness: 2px; text-underline-offset: 7px; }
-  .contact .mail:hover { color: var(--green); }
-  .contact .act { margin-top: 0; align-items: center; gap: 12px 26px; }
-  footer { padding-block: 18px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+  /* Fußzeile: schmales dunkles Band über die ganze Breite */
+  .fuss { background: var(--ink); color: var(--hell); font-size: .9375rem; line-height: 1.6; }
+  .fuss .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 48px; padding-block: 30px; }
+  .fuss address { min-width: 0; font-style: normal; }
+  .fuss b { color: #fff; font-weight: 650; }
+  .fuss p { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .fuss .link { min-width: 0; overflow-wrap: anywhere; color: #fff; font-weight: 500; text-decoration-color: var(--edge); }
+  .fuss a:focus-visible { outline-color: #fff; }
 
-  @media (max-width: 820px) {
+  @media (max-width: 51.25em) {
     .top a { display: none; }
     .hero { display: block; padding-block: 28px 44px; }
     .person { display: flex; align-items: center; gap: 16px; width: auto; margin: 26px 0 0; }
     .person img { width: 92px; flex: none; }
     .person figcaption { margin: 0; }
-    .row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .row ul { margin-top: 0; }
-    .row li { font-size: 1.0625rem; }
+    .leist ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .paar { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: min(11.00cqi, 4rem); }
+    .paar .ueber { padding-bottom: 0; } .kontakt { margin-top: 34px; }
+    .leist li { padding: 18px; }
   }
+
+  @media (min-width: 44em) { .wandel { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wandel .nutzen { grid-column: 1 / -1; } }
+
+  /* Ab Laptop: links die Fragen, rechts das gewählte Beispiel als Tafel.
+     Die Klasse „auswahl“ setzt das Skript darunter; ohne Skript bleibt es beim Aufklappen. */
+  @media screen and (min-width: 64.01em) {
+    .auswahl { position: relative; margin-top: 32px; padding-right: calc(66% + var(--spalt)); min-height: 37rem; }
+    .auswahl .gruppe:first-child { margin-top: 0; }
+    .auswahl .gruppe + .gruppe { margin-top: 32px; }
+    .auswahl .gruppe h3 { gap: 12px; padding-bottom: 12px; font-size: 1.0625rem; }
+    .auswahl .gruppe h3 svg { width: 38px; height: 38px; padding: 8px; }
+    .auswahl summary { min-height: 52px; padding: 10px 14px; margin-inline: -14px 0; border-radius: 4px; }
+    .auswahl summary::after { width: 9px; height: 9px; background: none; border: solid var(--edge); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+    .auswahl h4 { font-size: 1.0625rem; font-weight: 600; }
+    .auswahl details[open] summary { background: var(--bg); color: var(--green); cursor: default; }
+    .auswahl details[open] summary::after { border-color: var(--green); }
+    .auswahl .inhalt { position: absolute; inset: 0 0 0 auto; width: 66%; display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 38px); border-radius: 6px; background: var(--bg); }
+    .auswahl .kopf { display: block; margin-bottom: 22px; font-size: clamp(1.5rem, 2.1vw, 1.875rem); font-stretch: 112%; font-weight: 700; letter-spacing: -.015em; line-height: 1.18; text-wrap: balance; }
+    .auswahl .wandel { flex: 1; align-content: start; gap: 14px; }
+    .auswahl .wandel > div { padding: 20px 22px; }
+    .auswahl .wandel:not(.schritte) dd { font-size: 1.125rem; }
+    .auswahl .leit { margin-bottom: 20px; }
+    .auswahl .schritte > div { padding: 16px 20px; }
+    .auswahl .wandel > .neu { background: #fff; border-color: #fff; }
+    .auswahl .wandel > .nutzen { margin-top: 8px; padding: 14px 22px 0 50px; }
+    .auswahl .wandel > .nutzen::before { left: 24px; top: 18px; }
+    .auswahl .wandel > div:not(.neu):not(.nutzen) { border-color: #c9d3ce; }
+  }
+
+  /* Tablet: Kacheln zu zweit, sonst werden die Zeilen zu kurz oder zu lang */
+  @media (min-width: 44em) and (max-width: 64em) {
+    .leist ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spalt); }
+  }
+
+  /* Rückmeldung bei Mauszeiger, nur wo es einen gibt, damit nach dem Antippen nichts hängen bleibt */
+  @media (hover: hover) {
+    .top a:hover { text-decoration-color: currentColor; }
+    .mehr:hover { text-decoration-color: currentColor; }
+    .zu:hover { background: var(--line); }
+    .praxis summary:hover { color: var(--green); }
+    .btn:hover { background: var(--ink); color: #fff; }
+    .btn.primary:hover { background: var(--green-deep); border-color: var(--green-deep); }
+    .kontakt .btn:hover { background: var(--line); border-color: var(--line); color: var(--ink); }
+    .btn.quiet:hover { border-color: var(--ink); }
+    .link:hover { text-decoration-color: currentColor; }
+  }
+  /* Rückmeldung beim Antippen */
+  @media (hover: none) {
+    .btn.primary:active { background: var(--green-deep); border-color: var(--green-deep); }
+    .kontakt .btn:active { background: var(--line); border-color: var(--line); }
+    .btn.quiet:active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .link:active { text-decoration-color: currentColor; }
+  }
+
+  /* Bewegung: zwei einmalige Momente und ein kurzes Nachgeben beim Drücken */
+  .marke svg { overflow: visible; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .btn:active, .link:active { transform: translateY(1px); }
+
+    /* Die beiden Balken im Zeichen stehen versetzt und schieben sich entlang ihrer Schräge auf eine Höhe */
+    .marke path { animation: einruecken .5s cubic-bezier(.65, 0, .25, 1) .2s backwards; }
+    .marke path:first-child { --x: 2.25px; --y: -5px; }
+    .marke path:last-child { --x: -2.25px; --y: 5px; }
+
+    /* Schnittstellen: Die Punkte stehen schon da, die Verbindung entsteht, sobald das Symbol sichtbar ist.
+       Die Klassen setzt das kleine Skript unter den Kacheln; ohne Skript ist das Symbol vollständig. */
+    .verbindung.wartet path { animation: verbinden .6s cubic-bezier(.45, 0, .25, 1) .35s backwards paused; }
+    .verbindung.los path { animation-play-state: running; }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    dialog[open], dialog[open]::backdrop { animation: erscheinen .16s ease-out; }
+  }
+  /* Bewegung: Einstieg gestaffelt, Abschnitte beim Scrollen, Wechsel der Beispiele.
+     „wartend“ setzt nur das Skript; ohne Skript, im Druck und bei reduzierter Bewegung steht alles sofort da. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero .fuer, .hero h1, .hero .lead, .hero .act, .hero .person { animation: aufsteigen .7s var(--weich) backwards; }
+    .hero h1 { animation-delay: .07s; }
+    .hero h1 span { display: inline-block; animation: aufsteigen .8s var(--weich) .22s backwards; }
+    .hero .lead { animation-delay: .32s; }
+    .hero .act { animation-delay: .42s; }
+    .hero .person { animation-delay: .26s; }
+    .wartend { opacity: 0; }
+    .auftritt { animation: aufsteigen .65s var(--weich) calc(var(--n, 0) * 80ms) backwards; }
+    .ablauf .auftritt { animation-delay: calc(var(--n, 0) * 180ms); }
+    .ablauf .auftritt::before { animation: aufgehen .45s var(--weich) calc(var(--n, 0) * 180ms + 80ms) backwards; }
+    .ablauf .auftritt::after { transform-origin: 0 0; animation: ziehen .5s cubic-bezier(.45, 0, .25, 1) calc(var(--n, 0) * 180ms + 260ms) backwards; }
+    .praxis details[open] .inhalt > :not(.wandel), .praxis details[open] .wandel > div { animation: aufsteigen .42s var(--weich) backwards; }
+    .praxis details[open] .wandel > :nth-child(1) { animation-delay: .05s; }
+    .praxis details[open] .wandel > :nth-child(2) { animation-delay: .11s; }
+    .praxis details[open] .wandel > :nth-child(3) { animation-delay: .17s; }
+    .praxis details[open] .wandel > :nth-child(4) { animation-delay: .23s; }
+    .praxis details[open] .wandel > :nth-child(5) { animation-delay: .29s; }
+    .praxis details[open] .wandel > :nth-child(6) { animation-delay: .35s; }
+    .praxis summary::after { transition: translate .2s var(--weich); }
+    .leist li { transition: border-color .2s, box-shadow .25s; }
+  }
+  @media (hover: hover) {
+    .leist li:hover { border-color: #a9bcb3; box-shadow: 0 10px 28px -14px rgb(18 60 44 / .28); }
+  }
+  @media screen and (min-width: 64.01em) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .auswahl summary:hover::after { translate: 4px 0; }
+  }
+  @keyframes aufsteigen { from { opacity: 0; transform: translateY(20px); } }
+  @keyframes aufgehen { from { opacity: 0; transform: scale(.6); } }
+  @keyframes ziehen { from { transform: scale(var(--sx, 1), var(--sy, 0)); } }
+  @media (min-width: 64.01em) { .ablauf { --sx: 0; --sy: 1; } }
+  @keyframes erscheinen { from { opacity: 0; } }
+  @keyframes einruecken { from { transform: translate(var(--x), var(--y)); } }
+  @keyframes verbinden {
+    from { stroke-dasharray: 20 40; stroke-dashoffset: 21; }
+    to { stroke-dasharray: 20 40; stroke-dashoffset: 0; }
+  }
+  @media print {
+    .leist, .arbeit { background: none; box-shadow: none; clip-path: none; } h2, h3, .vor { break-after: avoid; } .mehr { display: none; } .btn.primary { background: none !important; color: var(--ink) !important; } .leist li, .praxis details, .arbeit li, .kontakt { break-inside: avoid; } .praxis details::details-content { content-visibility: visible; } .fuss, .fuss *, .kontakt, .kontakt *, .ablauf li::before { background: none !important; color: var(--ink) !important; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -112,58 +336,442 @@
 <div class="wrap">
 
   <header class="top">
-    <b class="wide">Smart Power</b>
+    <b class="wide marke"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 0h8L8 20H0z"/><path d="M22 0h8l-9 20h-8z"/></svg>Smart Power</b>
     <p><span>St. Vith, Ostbelgien</span> <a href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a></p>
   </header>
 
-  <main class="hero">
-    <div class="h-box"><h1 class="wide">Prozess-<br><span>Automatisierung</span></h1></div>
-    <p class="lead">Ich entwickle Fachsoftware und Websites, verbinde Ihre Programme über Schnittstellen und baue KI dort ein, wo sie Arbeit abnimmt. Vom ersten Gespräch bis zum laufenden Betrieb.</p>
+  <main>
+  <div class="hero">
+    <div class="h-box"><p class="fuer">Für Betriebe in Ostbelgien <span class="nb">und Luxemburg</span></p><h1 class="wide">Digitalisierung<br><span>nach Maß</span></h1></div>
+    <p class="lead">Ich entwickle Software, die Ihrem Betrieb Arbeit abnimmt: Fachsoftware und Websites, Schnittstellen zwischen Ihren Programmen und KI dort, wo sie sich lohnt.</p>
     <figure class="person">
-      <img src="profil.jpg" width="600" height="900" alt="Michael Hilgers am Schreibtisch, lächelnd">
-      <figcaption><b>Michael Hilgers</b><small>Digitalisierung, Softwareentwicklung und <span class="nb">KI-Automatisierung</span></small></figcaption>
+      <img src="portraet.jpg" width="400" height="500" alt="Michael Hilgers, lächelnd">
+      <figcaption><b>Michael Hilgers</b><small>Software&shy;entwickler</small><small class="jahre">20&nbsp;Jahre Software&shy;entwicklung</small><small class="jahre">Über 10&nbsp;Jahre in der <span class="nb">Geschäfts&shy;führung</span></small></figcaption>
     </figure>
     <nav class="act" aria-label="Kontakt">
       <a class="btn primary" href="mailto:info@smart-power.be?subject=Anfrage">Kontakt</a>
       <a class="btn quiet" href="https://www.linkedin.com/in/michael-hilgers-6354a4143/" rel="me noopener">LinkedIn</a>
     </nav>
+  </div>
+
+  <section class="leist" aria-labelledby="leistungen">
+    <h2 class="wide" id="leistungen">Leis&shy;tungen</h2>
+    <p class="weg">Oft sind nicht die einzelnen Programme das Problem, sondern die fehlende Verbindung dazwischen: Angaben werden mehrfach eingegeben, Listen von Hand abgeglichen, Auskünfte zusammengesucht. Dort setze ich an.</p>
+    <ul role="list">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
+        <h3>Fach&shy;software</h3>
+        <p>Durchgängige Programme von der Anfrage bis zur Auslieferung, dazu Auswertungen für Vertrieb, Produktion, Projektleitung und Finanzen.</p>
+        <button class="mehr" type="button" data-fenster="fachsoftware" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über Fachsoftware</span></button>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5.500" r="1.800"/><circle cx="19.500" cy="5.500" r="1.800"/><circle cx="4.500" cy="18.500" r="1.800"/><circle cx="19.500" cy="18.500" r="1.800"/><path d="M6 6.700 9.700 10M18 6.700 14.300 10M6 17.300 9.700 14M18 17.300 14.300 14"/></svg>
+        <h3>KI-Brain</h3>
+        <p>Das Gedächtnis Ihrer Firma: Es kennt Dokumente, Mails und Projekte. <span class="nb">KI-Assistenten</span> geben daraus Auskunft und erledigen Aufgaben.</p>
+        <button class="mehr" type="button" data-fenster="ki-brain" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über KI-Brain</span></button>
+      </li>
+      <li>
+        <svg class="verbindung" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.500" r="2.500"/><circle cx="5.500" cy="18.500" r="2.500"/><circle cx="18.500" cy="18.500" r="2.500"/><path d="M12 8v4.500M5.500 16v-3.500h13V16"/></svg>
+        <h3>Schnitt&shy;stellen</h3>
+        <p>Ihre Programme arbeiten zusammen: CAD, Buchhaltung und Dokumentenablage. Auf Wunsch auch mit Claude, ChatGPT und anderen <span class="nb">KI-Assistenten.</span></p>
+        <button class="mehr" type="button" data-fenster="schnittstellen" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über Schnittstellen</span></button>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v14h-17zM3.500 9.500h17M6.500 7.250h.01M9 7.250h.01"/></svg>
+        <h3>Moderne Websites</h3>
+        <p>Mehr als nur eine Webseite: mit <span class="nb">KI-Berater</span> für Ihre Besucher, angebunden an Ihr ERP&nbsp;und an <span class="nb">KI-Systeme.</span> Inhalte ändern Sie per Sprache mit Claude oder ChatGPT.</p>
+        <button class="mehr" type="button" data-fenster="websites" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über Moderne Websites</span></button>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 19.500 7.750v8.500L12 20.500l-7.500-4.250v-8.500zM4.500 7.750 12 12l7.500-4.250M12 12v8.500"/></svg>
+        <h3>3D und CAD</h3>
+        <p><span class="nb">3D-Konfiguratoren</span> mit Anbindung an Ihr CAD, vom Modell bis zum fertigen Angebot. Dazu fotorealistische Bilder, Animationen und Videos sowie die automatische Prüfung Ihrer Modelle.</p>
+        <button class="mehr" type="button" data-fenster="cad-3d" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über 3D und CAD</span></button>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M4.500 5v10.500h15V5M12 15.500v2.500M8 20.500l4-2.500 4 2.500M8.500 11.500l2.500-2.500 2 2 2.500-2.500"/></svg>
+        <h3>KI-Schulungen</h3>
+        <p>Ihr Team lernt, wie KI funktioniert, wo sie im Betrieb sinnvoll ist und wie sie mehr kann als nur chatten. Geübt wird an Aufgaben aus Ihrem Alltag.</p>
+        <button class="mehr" type="button" data-fenster="ki-schulungen" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über KI-Schulungen</span></button>
+      </li>
+    </ul>
+    <script>
+      (function () {
+        var symbol = document.querySelector('.verbindung');
+        if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        symbol.classList.add('wartet');
+        new IntersectionObserver(function (eintraege, waechter) {
+          if (!eintraege.some(function (e) { return e.intersectionRatio >= .29; })) return;
+          symbol.classList.add('los');
+          waechter.disconnect();
+        }, { threshold: .3 }).observe(symbol);
+      })();
+    </script>
+  </section>
+
+  <section class="praxis" aria-labelledby="praxis-titel">
+    <h2 class="wide" id="praxis-titel">Beispiele aus der Praxis</h2>
+    <p class="vor"><span class="nb">KI-Agenten</span> können viel Arbeit abnehmen. Oft fehlt nur die Idee, wofür. Und nicht alles braucht KI: Häufig reicht ein einfacher Ablauf. Ich sage Ihnen, was sich in Ihrem Betrieb lohnt.</p>
+    <div class="tafel">
+    <div class="gruppe">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5.500" r="1.800"/><circle cx="19.500" cy="5.500" r="1.800"/><circle cx="4.500" cy="18.500" r="1.800"/><circle cx="19.500" cy="18.500" r="1.800"/><path d="M6 6.700 9.700 10M18 6.700 14.300 10M6 17.300 9.700 14M18 17.300 14.300 14"/></svg><span>Hier nimmt ein <span class="nb">KI-Agent</span> Arbeit ab</span></h3>
+      <details open>
+        <summary><h4>Was haben wir mit dem Kunden vereinbart?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Was haben wir mit dem Kunden vereinbart?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Der Kunde ruft an und fragt nach dem Stand. Keiner weiß wirklich Bescheid, also durchsucht jemand <span class="nb">E-Mails</span> und Notizen.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Sie fragen den <span class="nb">KI-Agenten:</span> „Wie ist der Stand, und was haben wir vereinbart?“ Er sucht im <span class="nb">KI-Brain,</span> in dem <span class="nb">E-Mails,</span> Notizen und Projekt&shy;daten zusammen&shy;laufen, und nennt Absprachen und offene Punkte, jeweils mit der Quelle.</dd><dd class="weiter"><a class="link" href="#ki-brain-aufbau"><span>So baut man ein <span class="nb">KI-Brain</span> auf</span></a></dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Sie können gleich antworten, auch wenn der Kollege im Urlaub ist. Jeder sieht dabei nur, was er sehen darf.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details id="ki-brain-aufbau">
+        <summary><h4>Wie baut man ein KI-Brain auf?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wie baut man ein KI-Brain auf?</p>
+        <p class="leit">Ein <span class="nb">KI-Brain</span> ist das Gedächtnis Ihrer Firma. Es ist nur so gut wie die Daten, die Sie anschließen, und die Ordnung darin.</p>
+        <dl class="wandel schritte">
+          <div class="neu"><dt>1. Richtige Daten wählen</dt><dd>Nicht alles gehört hinein. Wir legen fest, welche <span class="nb">E-Mails,</span> Dokumente, Projekt- und <span class="nb">ERP-Daten</span> gebraucht werden und welche Quelle gilt, wenn sich zwei widersprechen.</dd></div>
+          <div class="neu"><dt>2. Anbinden und sortieren</dt><dd>Ein Programm holt regelmäßig, was neu ist, ohne die Quellen zu verändern. Jeder Inhalt wird Kunde, Projekt und Datum zugeordnet. Doppeltes und Veraltetes wird aussortiert.</dd></div>
+          <div class="neu"><dt>3. Index aufbauen</dt><dd>Aus Dokumenten und Scans wird lesbarer Text. Der Index funktioniert wie das Stichwort&shy;verzeichnis in einem Buch: Der <span class="nb">KI-Agent</span> findet schnell die richtige Stelle und muss nicht alles lesen.</dd></div>
+          <div class="neu"><dt>4. Rechtekreise festlegen</dt><dd>Vertrieb, Buchhaltung und Geschäfts&shy;leitung finden nur, was für sie bestimmt ist. Das gilt auch, wenn die KI für sie sucht.</dd></div>
+          <div class="neu"><dt>5. KI anschließen</dt><dd>Claude oder ChatGPT fragt das Brain über eine gesicherte Schnittstelle <span class="nb">(MCP)</span> ab. Jede Antwort nennt ihre Quelle, damit Sie nachsehen können.</dd></div>
+          <div class="neu"><dt>6. Neues Wissen ablegen</dt><dd>„Halte fest: Der Kunde nimmt die graue Fassade.“ Entscheidungen, Notizen und Absprachen legt der <span class="nb">KI-Agent</span> über MCP direkt im Brain ab. So findet sie später auch der Kollege.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Wo sind die Fotos von der Baustelle?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wo sind die Fotos von der Baustelle?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Jeder macht Bilder, aber sie landen in <span class="nb">E-Mails,</span> Ordnern und WhatsApp. Programme zur Bildverwaltung gibt es zwar, aber sie sind vielen zu kompliziert und werden im Alltag nicht genutzt. Braucht der Vertrieb ein gutes Foto, findet es keiner.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Alle Bilder liegen nach Projekt geordnet in einer Mediathek. Die KI erkennt, was darauf zu sehen ist, und beschreibt jedes Bild. Suchen kann jeder sofort, mit normalen Worten: „Halle im Bau, ohne Kran“.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Gute Bilder werden wieder genutzt, für Angebote, Website und Referenzen. An Kunden schicken Sie einfach einen Link.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Passen CAD und ERP&nbsp;noch zusammen?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Passen CAD und ERP&nbsp;noch zusammen?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Der Konstrukteur ändert das Modell, aber im ERP&nbsp;steht noch der alte Auftrag. Das fällt erst in der Fertigung oder im Lager auf.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Produktions- und Lageraufträge entstehen direkt aus dem <span class="nb">CAD-Modell</span> und bleiben mit den Bauteilen verknüpft. Der <span class="nb">KI-Agent</span> vergleicht beide Seiten und zeigt, wo ein Auftrag fehlt oder Stückzahl und Gewicht abweichen.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Abweichungen fallen früher auf, und die Stückliste muss nicht mehr abgetippt werden.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Welche Projekte kosten mehr als kalkuliert?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Welche Projekte kosten mehr als kalkuliert?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Jeden Monat trägt jemand Zahlen aus mehreren Programmen in Excel zusammen. Bis die Liste fertig ist, ist sie schon veraltet.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Die Zahlen aus Ihren Programmen stehen live an einer Stelle. Der <span class="nb">KI-Agent</span> wertet sie aus, zeigt Abweichungen und beantwortet Ihre Rückfragen mit den Zahlen dahinter.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Sie sehen früh, wo es klemmt, ohne Zahlen von Hand zusammenzutragen.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Wie ändern wir unsere Website ohne großen Aufwand?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wie ändern wir unsere Website ohne großen Aufwand?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Für jede kleine Änderung muss jemand WordPress oder ein anderes kompliziertes System bedienen können. Also bleibt vieles liegen, und die Über&shy;setzungen fehlen.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Sie sagen Claude oder ChatGPT einfach: „Stell unser neues Projekt vor, hier sind Infos und Bilder.“ Der <span class="nb">KI-Agent</span> ist über eine Schnitt&shy;stelle <span class="nb">(MCP)</span> mit der Website verbunden und kennt Ihre Vorgaben für Aufbau, Bilder und Sprachen. Er erstellt den Entwurf, online geht er erst nach Ihrer Freigabe.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Niemand muss ein System lernen. Genauso entstehen eine Produktseite mit Video oder eine Stellen&shy;anzeige.</dd></div>
+        </dl>
+        </div>
+      </details>
+    </div>
+    <div class="gruppe">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.500 6.500 1.800 1.800 3-3.600M3.500 12.500l1.800 1.800 3-3.600M3.500 18.500l1.800 1.800 3-3.600M12 6.500h8.500M12 12.500h8.500M12 18.500h8.500"/></svg><span>Hier reicht ein klarer Ablauf, <span class="nb">ganz ohne KI</span></span></h3>
+      <details>
+        <summary><h4>Wo ist das Bauteil gerade?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wo ist das Bauteil gerade?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Auf der Baustelle fehlt ein Teil. Niemand weiß, ob es noch in der Fertigung liegt oder schon verladen ist. Also wird herumtelefoniert.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Jedes Bauteil hat seine Nummer aus dem <span class="nb">CAD-Modell.</span> In Fertigung, Verladung und Auslieferung wird es abgehakt, zum Beispiel am Handy. Büro, Werkstatt und Baustelle sehen denselben Stand.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Ein fehlendes Teil fällt beim Verladen auf und nicht erst auf der Baustelle.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Unser ERP&nbsp;kann das nicht</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Unser ERP&nbsp;kann das nicht</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Das ERP&nbsp;schreibt Rechnungen, aber die Angebote sehen altbacken aus. Geplant wird nebenher in Excel, und vieles wird doppelt eingetippt.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Das ERP&nbsp;bleibt und macht weiter, was es gut kann. Ich baue dazu, was fehlt: Angebote, die nach Ihrer Firma aussehen, eine gemeinsame Planung statt Excel und Schnittstellen zu Ihren anderen Programmen.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Sie behalten Ihr gewohntes Programm, und doppeltes Eintippen fällt weg.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Wie kommen unsere Artikel aus dem ERP&nbsp;auf die Website?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wie kommen unsere Artikel aus dem ERP&nbsp;auf die Website?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Artikel, Preise und Bestände stehen im ERP&nbsp;und werden für die Website noch einmal von Hand eingetragen. Ändert sich ein Preis, steht online oft noch der alte.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Eine Schnitt&shy;stelle übernimmt Artikel, Preise, Bestände und Bilder regelmäßig aus dem ERP. Sie legen fest, was online erscheint, und pflegen Ihre Artikel nur noch an einer Stelle.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Ihre Kunden sehen aktuelle Angaben, und doppelte Pflege fällt weg.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Neue Maße, und das Angebot beginnt von vorn</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Neue Maße, und das Angebot beginnt von vorn</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Der Kunde möchte das Gebäude zwei Meter länger. Der Vertrieb muss im Büro nachfragen, und der Kunde wartet auf ein neues Angebot.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Der Vertrieb ändert die Länge im <span class="nb">3D-Konfigurator,</span> und der Kunde sieht das neue Modell sofort. Aus denselben Angaben entstehen das Angebot und die Daten für Ihr CAD.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Der Kunde bekommt sein Angebot schneller, und im Büro muss niemand alles neu eingeben.</dd></div>
+        </dl>
+        </div>
+      </details>
+    </div>
+    </div>
+  </section>
+  <script>
+    /* Praxisbeispiele ab Laptopbreite: immer genau ein Beispiel offen */
+    (function () {
+      var tafel = document.querySelector('.tafel'), breit = matchMedia('screen and (min-width: 64.01em)');
+      var alle = Array.prototype.slice.call(tafel.querySelectorAll('details'));
+      function nur(d) { alle.forEach(function (x) { x.open = x === d; }); hoehe(); }
+      /* Die Tafel wächst mit, wenn ein Beispiel länger ist als die Liste links */
+      function hoehe() {
+        tafel.style.minHeight = '';
+        var d = breit.matches && alle.filter(function (x) { return x.open; })[0];
+        if (!d) return;
+        var i = d.querySelector('.inhalt');
+        i.style.bottom = 'auto';
+        var h = i.offsetHeight;
+        i.style.bottom = '';
+        if (h > tafel.offsetHeight) tafel.style.minHeight = h + 'px';
+      }
+      function stellen() { if (breit.matches) nur(alle.filter(function (x) { return x.open; })[0] || alle[0]); else hoehe(); }
+      tafel.classList.add('auswahl');
+      alle.forEach(function (d) {
+        d.querySelector('summary').addEventListener('click', function (e) { if (breit.matches) { e.preventDefault(); nur(d); } });
+        d.addEventListener('toggle', function () { if (breit.matches && d.open) nur(d); });
+      });
+      /* Verweis von einem Beispiel zum nächsten: öffnen und dorthin springen */
+      tafel.querySelectorAll('.weiter a').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var d = document.getElementById(a.hash.slice(1));
+          e.preventDefault();
+          if (breit.matches) nur(d); else d.open = true;
+          d.querySelector('summary').focus({ preventScroll: true });
+          if (breit.matches) { if (tafel.getBoundingClientRect().top < 0) tafel.scrollIntoView(); } else d.scrollIntoView();
+        });
+      });
+      breit.addEventListener('change', stellen); stellen();
+      addEventListener('resize', hoehe);
+      if (document.fonts) document.fonts.ready.then(hoehe);
+    })();
+  </script>
+
+  <section class="arbeit" aria-labelledby="arbeitsweise">
+    <h2 class="wide" id="arbeitsweise">So arbeite ich</h2>
+    <ol class="ablauf" role="list">
+      <li>
+        <h3>Ablauf ansehen</h3>
+        <p>Sie zeigen mir, wie Sie heute arbeiten und wo Zeit verloren geht.</p>
+      </li>
+      <li>
+        <h3>Einfachste Lösung wählen</h3>
+        <p>Reicht ein klarer Ablauf oder eine fertige oder quelloffene Software, sage ich Ihnen das.</p>
+      </li>
+      <li>
+        <h3>Klein anfangen</h3>
+        <p>Wir starten mit einem Teil, den Ihr Team im Alltag ausprobiert. So sehen Sie früh, ob es passt.</p>
+      </li>
+      <li>
+        <h3>Einweisen und ausbauen</h3>
+        <p>Ihr Team wird eingewiesen. Was sich bewährt, bauen wir Schritt für Schritt aus.</p>
+      </li>
+    </ol>
+    <ul class="zusagen" role="list" aria-label="Meine Zusagen">
+      <li>
+        <h3>Es gehört Ihnen</h3>
+        <p>Was ich für Sie entwickle, bekommen Sie samt Quellcode und Dokumen&shy;tation.</p>
+      </li>
+      <li>
+        <h3>Ihre Daten, Ihre Wahl</h3>
+        <p>Sie entscheiden, ob Ihre Daten bei Ihnen im Haus oder auf Servern in Europa liegen und welche davon eine KI sehen darf.</p>
+      </li>
+      <li>
+        <h3>Ihr Betrieb läuft weiter</h3>
+        <p>Umgestellt wird schrittweise, während Sie normal weiterarbeiten.</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="paar">
+  <section class="ueber" aria-labelledby="ueber-mich">
+    <h2 class="wide" id="ueber-mich">Über mich</h2>
+    <p class="weg">Ich bin Michael Hilgers, Softwareentwickler in St. Vith. Ich bringe 20&nbsp;Jahre Erfahrung in der Softwareentwicklung mit und über 10&nbsp;Jahre als Teil der Geschäftsführung in einem mittelständischen Betrieb. Deshalb kenne ich beide Seiten: die Technik und den Alltag in einer Firma, von der Anfrage bis zur Auslieferung. Bei mir sprechen Sie direkt mit dem, der Ihre Software entwickelt.</p>
+  </section>
+  <section class="kontakt" aria-labelledby="kontakt-titel">
+    <h2 class="wide" id="kontakt-titel">Sprechen wir über <span class="nb">Ihr Vor&shy;haben.</span></h2>
+    <p class="weg">Ich begleite Sie vom ersten Gespräch bis zum laufenden Betrieb.</p>
+    <p class="wege"><a class="btn" href="mailto:info@smart-power.be?subject=Anfrage">Kontakt</a> <a class="link" href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a></p>
+  </section>
+  </div>
+
   </main>
-
-  <section aria-label="Arbeiten">
-    <div class="row">
-      <h2 class="wide">In den letzten Jahren gebaut</h2>
-      <ul>
-        <li><b>3D-Konfiguratoren</b> mit Angebotserstellung</li>
-        <li><b>3D-Visualisierungen:</b> fotorealistische Bilder und Filme aus CAD-Daten</li>
-        <li><b>Durchgängige Software</b> von der Anfrage bis zur Auslieferung</li>
-        <li><b>Schnittstellen</b> zu CAD, Buchhaltung und Dokumentenablage</li>
-        <li><b>Auswertungen</b> für Vertrieb, Produktion, Projektleitung und Finanzen</li>
-      </ul>
-    </div>
-    <div class="row">
-      <h2 class="wide">Aktuell mit KI</h2>
-      <ul>
-        <li><b>Websites, die Sie selbst pflegen:</b> Texte, Bilder und Angebote ändern Sie im Gespräch mit Claude oder ChatGPT</li>
-        <li><b>Assistenten, die mit Ihren Firmendaten arbeiten:</b> Auskunft geben, Dokumente und Mails ablegen, Aufgaben anlegen, Abläufe anstoßen</li>
-        <li><b>MCP-Server,</b> die Ihre Programme an Claude, ChatGPT und andere KI-Assistenten anbinden</li>
-        <li><b>Schulungen</b> zur Nutzung von KI im Betrieb</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="contact" aria-labelledby="kontakt-titel">
-    <h2 class="wide" id="kontakt-titel">Sprechen wir über Ihr Vorhaben.</h2>
-    <div class="contact-row">
-      <a class="mail wide" href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a>
-      <div class="act">
-        <a class="btn primary" href="mailto:info@smart-power.be?subject=Anfrage">Kontakt</a>
-        <a class="link" href="https://www.linkedin.com/in/michael-hilgers-6354a4143/" rel="me noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>Smart Power GmbH · Mühlenweg 11, 4780 St. Vith, Belgien · Unternehmensnummer BE 0777.644.149</footer>
-
 </div>
+
+<footer class="fuss">
+  <div class="wrap">
+    <address><b>Smart Power GmbH</b><br>Mühlenweg 11, <span class="nb">4780 St. Vith, Belgien</span><br>Unternehmens&shy;nummer <span class="nb">BE 0777.644.149</span></address>
+    <p><a class="link" href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a> <a class="link" href="https://www.linkedin.com/in/michael-hilgers-6354a4143/" rel="me noopener">LinkedIn</a></p>
+  </div>
+</footer>
+
+<!-- Fenster „Mehr erfahren“. Die Knöpfe erscheinen nur, wenn das Skript läuft. -->
+<dialog id="fachsoftware" aria-labelledby="fachsoftware-titel">
+  <div class="fenster">
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="wide" id="fachsoftware-titel">Fach&shy;software</h2>
+    <p>Ein Programm, das zu Ihrem Ablauf passt. Es begleitet einen Auftrag von der ersten Anfrage bis zur Aus&shy;lieferung, und alle arbeiten mit demselben Stand.</p>
+    <ul role="list">
+      <li>Angebote, Projekte und Aufträge an einer Stelle</li>
+      <li>Fertigung, Transport und Montage planen</li>
+      <li>Aus&shy;wertungen für Vertrieb, Produktion, Projekt&shy;leitung und Finanzen</li>
+      <li>Excel-Listen Schritt für Schritt ablösen</li>
+    </ul>
+    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20Fachsoftware">info@smart-power.be</a></p>
+  </div>
+</dialog>
+<dialog id="ki-brain" aria-labelledby="ki-brain-titel">
+  <div class="fenster">
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="wide" id="ki-brain-titel">KI-Brain</h2>
+    <p>Das Wissen Ihrer Firma steckt in Mails, Dokumenten und Programmen. Das <span class="nb">KI-Brain</span> macht es mit einer einfachen Frage abrufbar. Sie legen fest, was der Assistent selbst erledigt und was er Ihrem Team zur Freigabe vorlegt.</p>
+    <ul role="list">
+      <li>Projektdaten, Mails und Dokumente per Frage finden</li>
+      <li>Antworten mit Angabe der Quelle</li>
+      <li>Eingehende Mails zuordnen und Aufgaben vorbereiten</li>
+      <li>Jeder sieht nur, was er auch sonst sehen darf</li>
+    </ul>
+    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20KI-Brain">info@smart-power.be</a></p>
+  </div>
+</dialog>
+<dialog id="schnittstellen" aria-labelledby="schnittstellen-titel">
+  <div class="fenster">
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="wide" id="schnittstellen-titel">Schnitt&shy;stellen</h2>
+    <p>Ich verbinde die Programme, die Sie schon haben. Angaben werden einmal erfasst und stehen dort bereit, wo sie gebraucht werden.</p>
+    <ul role="list">
+      <li>Daten aus CAD-Modellen übernehmen</li>
+      <li>Buchhaltung und Dokumenten&shy;ablage anbinden</li>
+      <li>Listen auto&shy;matisch abgleichen</li>
+      <li>MCP-Server entwickeln: Darüber greifen Claude, ChatGPT und andere <span class="nb">KI-Assis&shy;tenten</span> auf Ihre Programme zu</li>
+    </ul>
+    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20Schnittstellen">info@smart-power.be</a></p>
+  </div>
+</dialog>
+<dialog id="websites" aria-labelledby="websites-titel">
+  <div class="fenster">
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="wide" id="websites-titel">Moderne Websites</h2>
+    <p>Ihre Website berät Besucher, zeigt aktuelle Daten und lässt sich ohne Tech&shy;nik&shy;kenntnisse pflegen.</p>
+    <ul role="list">
+      <li>Ein KI-Berater beantwortet Fragen Ihrer Besucher</li>
+      <li>Produkte und Daten kommen aus Ihrem ERP</li>
+      <li>Änderungen sagen Sie einfach an: Claude oder ChatGPT setzt sie um und übersetzt sie gleich mit (über&nbsp;MCP)</li>
+      <li>Produkte, Referenzen und Stellen&shy;anzeigen entstehen aus Ihren Infos und Bildern</li>
+      <li>Sie sehen eine Vorschau, online geht es erst nach Ihrer Freigabe</li>
+    </ul>
+    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20Moderne%20Websites">info@smart-power.be</a></p>
+  </div>
+</dialog>
+<dialog id="cad-3d" aria-labelledby="cad-3d-titel">
+  <div class="fenster">
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="wide" id="cad-3d-titel">3D und CAD</h2>
+    <p>In Ihren CAD-Dateien steckt mehr als die Zeichnung: Konfiguratoren, Bilder und Filme für den Vertrieb und geprüfte Daten für die Produktion.</p>
+    <ul role="list">
+      <li>3D-Kon&shy;figurator mit Anbindung an Ihr CAD: Maße und Aus&shy;stattung wählen, aus der Variante entsteht das Angebot</li>
+      <li>Foto&shy;realistische Visuali&shy;sierungen, Ani&shy;mationen und Videos</li>
+      <li>Objekte und Bauteile im 3D-Modell auto&shy;matisch auf fehlende oder falsche Angaben prüfen</li>
+      <li>Modell mit den Pro&shy;duktions&shy;daten abgleichen und Abwei&shy;chungen anzeigen</li>
+    </ul>
+    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%203D%20und%20CAD">info@smart-power.be</a></p>
+  </div>
+</dialog>
+<dialog id="ki-schulungen" aria-labelledby="ki-schulungen-titel">
+  <div class="fenster">
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="wide" id="ki-schulungen-titel">KI-Schu&shy;lungen</h2>
+    <p>KI kann mehr, als im Chat Fragen zu beantworten. Ich zeige Ihrem Team, wie das geht, und wir üben an Aufgaben aus Ihrem Alltag.</p>
+    <ul role="list">
+      <li>Wie KI funktioniert, was sie gut kann und wo sie Fehler macht</li>
+      <li>Wo sich KI in Ihrem Betrieb lohnt und wo nicht</li>
+      <li>Welche Systeme Sie dafür brauchen</li>
+      <li>Wie eine einfache Einrichtung aussieht, mit der die KI Ihre Dateien und Programme nutzt und Aufgaben erledigt</li>
+      <li>Welche Daten in die KI dürfen und welche nicht</li>
+    </ul>
+    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20KI-Schulungen">info@smart-power.be</a></p>
+  </div>
+</dialog>
+<script>
+  (function () {
+    if (!window.HTMLDialogElement) return;
+    var seite = document.documentElement;
+    document.querySelectorAll('.mehr').forEach(function (knopf) {
+      var fenster = document.getElementById(knopf.dataset.fenster);
+      knopf.hidden = false;
+      knopf.addEventListener('click', function () {
+        document.body.style.paddingRight = innerWidth - seite.clientWidth + 'px';
+        seite.style.overflow = 'hidden';
+        fenster.showModal();
+      });
+      fenster.querySelector('.zu').addEventListener('click', function () { fenster.close(); });
+      var gedrueckt; /* nur schließen, wenn der Klick auch daneben begonnen hat (Text markieren) */
+      fenster.addEventListener('pointerdown', function (e) { gedrueckt = e.target; });
+      fenster.addEventListener('click', function (e) { if (e.target === fenster && gedrueckt === fenster) fenster.close(); });
+      fenster.addEventListener('close', function () {
+        seite.style.overflow = document.body.style.paddingRight = '';
+      });
+    });
+  })();
+</script>
+<script>
+  /* Abschnitte treten beim Scrollen einmal auf. Es wartet nur, was beim Laden noch unter dem Bildschirmrand liegt. */
+  (function () {
+    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var teile = document.querySelectorAll('main section h2, .weg, .vor, .leist li, .tafel, .ablauf li, .zusagen, .kontakt');
+    var waechter = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) { if (e.isIntersecting) zeigen(e.target); });
+      /* nach einem Sprung (Ende-Taste, Suche) auch alles, was schon darüber liegt */
+      document.querySelectorAll('.wartend').forEach(function (t) { if (t.getBoundingClientRect().top < 0) zeigen(t); });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    function zeigen(t) {
+      if (!t.classList.contains('wartend')) return;
+      waechter.unobserve(t);
+      t.classList.remove('wartend');
+      t.classList.add('auftritt');
+      setTimeout(function () { t.classList.remove('auftritt'); }, 2200);
+    }
+    teile.forEach(function (t) {
+      if (t.parentElement.closest('.kontakt') || t.getBoundingClientRect().top < innerHeight) return;
+      if (t.tagName === 'LI') {
+        var n = Array.prototype.indexOf.call(t.parentElement.children, t);
+        t.style.setProperty('--n', t.closest('.leist') ? n % 3 : matchMedia('(min-width: 64.01em)').matches ? n : 0);
+      }
+      t.classList.add('wartend');
+      waechter.observe(t);
+    });
+    document.addEventListener('focusin', function (e) {
+      var t = e.target.closest('.wartend');
+      if (t) zeigen(t);
+    });
+  })();
+</script>
 </body>
 </html>
