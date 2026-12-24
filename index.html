@@ -136,6 +136,7 @@
   .praxis summary::-webkit-details-marker { display: none; }
   .praxis summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(var(--green), var(--green)) center / 100% 2px no-repeat, linear-gradient(var(--green), var(--green)) center / 2px 100% no-repeat; }
   .praxis details[open] summary::after { background-size: 100% 2px, 0 0; }
+  .weitere { display: none; }
   .praxis h4 { min-width: 0; text-wrap: balance; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
   .kopf { display: none; }
   .inhalt { padding-block: 4px 26px; }
@@ -223,6 +224,11 @@
      Die Klasse „auswahl“ setzt das Skript darunter; ohne Skript bleibt es beim Aufklappen. */
   /* Handy und Tablet: Kästen stehen auf Weiß und brauchen mehr Kontrast */
   @media screen and (max-width: 64em) {
+    /* Zuerst vier KI-Beispiele, der Rest auf Knopfdruck */
+    .kurz .gruppe:first-child details:nth-of-type(n + 5) { display: none; }
+    .kurz .weitere { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 18px; padding: 8px 18px; border: 1px solid var(--green); border-radius: 4px; background: none; color: var(--green); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+    .weitere::after { content: ""; flex: none; width: 11px; height: 11px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+    .weitere:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     .wandel { gap: 12px; }
     .wandel > div:not(.nutzen) { border-color: #a9b8b1; }
     .wandel > .neu:not(.nutzen) { background: #dbe7e1; border-color: #dbe7e1; }
@@ -462,17 +468,6 @@
         </div>
       </details>
       <details>
-        <summary><h4>Wo sind die Fotos von der Baustelle?</h4></summary>
-        <div class="inhalt">
-        <p class="kopf" aria-hidden="true">Wo sind die Fotos von der Baustelle?</p>
-        <dl class="wandel">
-          <div><dt>Vorher</dt><dd>Jeder macht Bilder, aber sie landen in <span class="nb">E-Mails,</span> Ordnern und WhatsApp. Programme zur Bildverwaltung gibt es zwar, aber sie sind vielen zu kompliziert und werden im Alltag nicht genutzt. Braucht der Vertrieb ein gutes Foto, findet es keiner.</dd></div>
-          <div class="neu"><dt>Nachher</dt><dd>Alle Bilder liegen nach Projekt geordnet in einer Mediathek. Die KI erkennt, was darauf zu sehen ist, und beschreibt jedes Bild. Suchen kann jeder sofort, mit normalen Worten: „Halle im Bau, ohne Kran“.</dd></div>
-          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Gute Bilder werden wieder genutzt, für Angebote, Website und Referenzen. An Kunden schicken Sie einfach einen Link.</dd></div>
-        </dl>
-        </div>
-      </details>
-      <details>
         <summary><h4>Wie wird das Angebot schneller fertig?</h4></summary>
         <div class="inhalt">
         <p class="kopf" aria-hidden="true">Wie wird das Angebot schneller fertig?</p>
@@ -480,6 +475,17 @@
           <div><dt>Vorher</dt><dd>Die Anfrage liegt im Postfach. Jemand sucht ein ähnliches Angebot, schlägt Artikel und Preise nach und tippt alles ins ERP. Das dauert, und der Kunde wartet.</dd></div>
           <div class="neu"><dt>Nachher</dt><dd>Sie sagen dem <span class="nb">KI-Agenten:</span> „Mach aus dieser Anfrage ein Angebot.“ Er holt Kunde, Artikel und Preise aus Ihrem ERP. Das Angebot öffnet sich als kleine Anwendung direkt im Chat, als <span class="nb">MCP-App.</span> Sie ändern Mengen, prüfen Preise und legen es per Klick im ERP&nbsp;an.</dd></div>
           <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Sie prüfen, statt abzutippen, und bleiben dabei in einem Fenster. Die Preise kommen aus Ihrem ERP&nbsp;und nicht von der KI.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Wo sind die Fotos von der Baustelle?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wo sind die Fotos von der Baustelle?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Jeder macht Bilder, aber sie landen in <span class="nb">E-Mails,</span> Ordnern und WhatsApp. Programme zur Bildverwaltung gibt es zwar, aber sie sind vielen zu kompliziert und werden im Alltag nicht genutzt. Braucht der Vertrieb ein gutes Foto, findet es keiner.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Alle Bilder liegen nach Projekt geordnet in einer Mediathek. Die KI erkennt, was darauf zu sehen ist, und beschreibt jedes Bild. Suchen kann jeder sofort, mit normalen Worten: „Halle im Bau, ohne Kran“.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Gute Bilder werden wieder genutzt, für Angebote, Website und Referenzen. An Kunden schicken Sie einfach einen Link.</dd></div>
         </dl>
         </div>
       </details>
@@ -527,6 +533,7 @@
         </dl>
         </div>
       </details>
+      <button class="weitere" type="button" hidden></button>
     </div>
     <div class="gruppe">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.500 6.500 1.800 1.800 3-3.600M3.500 12.500l1.800 1.800 3-3.600M3.500 18.500l1.800 1.800 3-3.600M12 6.500h8.500M12 12.500h8.500M12 18.500h8.500"/></svg><span>Hier reicht ein klarer Ablauf, <span class="nb">ganz ohne KI</span></span></h3>
@@ -578,7 +585,7 @@
     </div>
   </section>
   <script>
-    /* Praxisbeispiele ab Laptopbreite: immer genau ein Beispiel offen */
+    /* Praxisbeispiele: ab Laptopbreite immer genau eines offen, darunter höchstens eines */
     (function () {
       var tafel = document.querySelector('.tafel'), breit = matchMedia('screen and (min-width: 64.01em)');
       var alle = Array.prototype.slice.call(tafel.querySelectorAll('details'));
@@ -594,18 +601,33 @@
         i.style.bottom = '';
         if (h > tafel.offsetHeight) tafel.style.minHeight = h + 'px';
       }
-      function stellen() { if (breit.matches) nur(alle.filter(function (x) { return x.open; })[0] || alle[0]); else hoehe(); }
-      tafel.classList.add('auswahl');
+      function stellen() { if (breit.matches) nur(alle.filter(function (x) { return x.open; })[0] || alle[0]); else { hoehe(); if (rest.some(function (x) { return x.open; })) zeigen(); } }
+      /* Am Handy zuerst vier KI-Beispiele, der Rest auf Knopfdruck */
+      var knopf = tafel.querySelector('.weitere');
+      var rest = alle.filter(function (x) { return x.parentElement === knopf.parentElement; }).slice(4);
+      function zeigen() { tafel.classList.remove('kurz'); knopf.hidden = true; }
+      knopf.textContent = rest.length + ' weitere KI-Beispiele';
+      knopf.hidden = false;
+      knopf.addEventListener('click', function () { zeigen(); rest[0].querySelector('summary').focus({ preventScroll: true }); });
+      tafel.classList.add('auswahl', 'kurz');
       alle.forEach(function (d) {
-        d.querySelector('summary').addEventListener('click', function (e) { if (breit.matches) { e.preventDefault(); nur(d); } });
-        d.addEventListener('toggle', function () { if (breit.matches && d.open) nur(d); });
+        d.querySelector('summary').addEventListener('click', function (e) {
+          e.preventDefault();
+          if (breit.matches) return nur(d);
+          if (d.open) { d.open = false; return; }
+          /* Schließt sich darüber ein Beispiel, bleibt der angetippte Titel an seiner Stelle */
+          var oben = this.getBoundingClientRect().top;
+          nur(d);
+          scrollBy({ top: this.getBoundingClientRect().top - oben, behavior: 'instant' });
+        });
+        d.addEventListener('toggle', function () { if (d.open) nur(d); });
       });
       /* Verweis von einem Beispiel zum nächsten: öffnen und dorthin springen */
       tafel.querySelectorAll('.weiter a').forEach(function (a) {
         a.addEventListener('click', function (e) {
           var d = document.getElementById(a.hash.slice(1)).closest('details');
           e.preventDefault();
-          if (breit.matches) nur(d); else d.open = true;
+          nur(d);
           d.querySelector('summary').focus({ preventScroll: true });
           if (breit.matches) { if (tafel.getBoundingClientRect().top < 0) tafel.scrollIntoView(); } else d.scrollIntoView();
         });
