@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Softwareentwickler, Websites und KI in St. Vith | Michael Hilgers, Smart Power</title>
-<meta name="description" content="Michael Hilgers, Smart Power GmbH in St. Vith: Digitalisierung nach Maß für Betriebe in Ostbelgien und Luxemburg mit Fachsoftware, Websites, Schnittstellen und KI.">
+<meta name="description" content="Michael Hilgers, Smart Power GmbH in St. Vith: Digitalisierung nach Maß für Betriebe in Ostbelgien und Luxemburg mit individuellen Softwarelösungen, Websites, Schnittstellen und KI.">
 <link rel="canonical" href="https://smart-power.be/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://smart-power.be/">
 <meta property="og:site_name" content="Smart Power">
 <meta property="og:title" content="Michael Hilgers, Smart Power">
-<meta property="og:description" content="Digitalisierung nach Maß für Betriebe in Ostbelgien und Luxemburg: Fachsoftware, Websites, Schnittstellen und KI.">
+<meta property="og:description" content="Digitalisierung nach Maß für Betriebe in Ostbelgien und Luxemburg: individuelle Softwarelösungen, Websites, Schnittstellen und KI.">
 <meta property="og:image" content="https://smart-power.be/linkvorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -139,7 +139,7 @@
   .praxis h4 { min-width: 0; text-wrap: balance; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
   .kopf { display: none; }
   .inhalt { padding-block: 4px 26px; }
-  .wandel { display: grid; gap: 10px; }
+  .wandel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .wandel > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; }
   .wandel dt { font-weight: 600; line-height: 1.4; color: var(--muted); }
   .wandel dd { margin-top: 4px; color: var(--text); text-wrap: pretty; }
@@ -149,7 +149,8 @@
   .wandel .weiter { margin: 4px 0 -10px; }
   .wandel .weiter .link { color: var(--green); }
   .weiter .nb { display: inline; white-space: nowrap; }
-  #ki-brain-aufbau { scroll-margin-top: 16px; }
+  .praxis details { scroll-margin-top: 16px; }
+  #ki-brain-aufbau { scroll-margin-top: 80px; }
   .wandel .nutzen { position: relative; padding: 10px 18px 0 46px; border: 0; }
   .wandel .nutzen::before { content: ""; position: absolute; left: 21px; top: 14px; width: 8px; height: 14px; border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
   .wandel .nutzen dt, .wandel .nutzen dd { color: var(--ink); }
@@ -220,9 +221,16 @@
 
   /* Ab Laptop: links die Fragen, rechts das gewählte Beispiel als Tafel.
      Die Klasse „auswahl“ setzt das Skript darunter; ohne Skript bleibt es beim Aufklappen. */
+  /* Handy und Tablet: Kästen stehen auf Weiß und brauchen mehr Kontrast */
+  @media screen and (max-width: 64em) {
+    .wandel { gap: 12px; }
+    .wandel > div:not(.nutzen) { border-color: #a9b8b1; }
+    .wandel > .neu:not(.nutzen) { background: #dbe7e1; border-color: #dbe7e1; }
+  }
   @media screen and (min-width: 64.01em) {
     .auswahl { position: relative; margin-top: 32px; padding-right: calc(66% + var(--spalt)); min-height: 37rem; }
     .auswahl .gruppe:first-child { margin-top: 0; }
+    .auswahl details > summary { min-height: 46px; padding-block: 9px; }
     .auswahl .gruppe + .gruppe { margin-top: 32px; }
     .auswahl .gruppe h3 { gap: 12px; padding-bottom: 12px; font-size: 1.0625rem; }
     .auswahl .gruppe h3 svg { width: 38px; height: 38px; padding: 8px; }
@@ -328,6 +336,7 @@
     to { stroke-dasharray: 20 40; stroke-dashoffset: 0; }
   }
   @media print {
+    .gruppe h3 svg { display: none; } .praxis p { break-inside: avoid; }
     .leist, .arbeit { background: none; box-shadow: none; clip-path: none; } h2, h3, .vor { break-after: avoid; } .mehr { display: none; } .btn.primary { background: none !important; color: var(--ink) !important; } .leist li, .praxis details, .arbeit li, .kontakt { break-inside: avoid; } .praxis details::details-content { content-visibility: visible; } .fuss, .fuss *, .kontakt, .kontakt *, .ablauf li::before { background: none !important; color: var(--ink) !important; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -343,7 +352,7 @@
   <main>
   <div class="hero">
     <div class="h-box"><p class="fuer">Für Betriebe in Ostbelgien <span class="nb">und Luxemburg</span></p><h1 class="wide">Digitalisierung<br><span>nach Maß</span></h1></div>
-    <p class="lead">Ich entwickle Software, die Ihrem Betrieb Arbeit abnimmt: Fachsoftware und Websites, Schnittstellen zwischen Ihren Programmen und KI dort, wo sie sich lohnt.</p>
+    <p class="lead">Ich entwickle Software, die Ihrem Betrieb Arbeit abnimmt: individuelle Softwarelösungen und Websites, Schnittstellen zwischen Ihren Programmen und KI dort, wo sie sich lohnt.</p>
     <figure class="person">
       <img src="portraet.jpg" width="400" height="500" alt="Michael Hilgers, lächelnd">
       <figcaption><b>Michael Hilgers</b><small>Software&shy;entwickler</small><small class="jahre">20&nbsp;Jahre Software&shy;entwicklung</small><small class="jahre">Über 10&nbsp;Jahre in der <span class="nb">Geschäfts&shy;führung</span></small></figcaption>
@@ -360,9 +369,9 @@
     <ul role="list">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
-        <h3>Fach&shy;software</h3>
+        <h3>Individuelle Software&shy;lösung</h3>
         <p>Durchgängige Programme von der Anfrage bis zur Auslieferung, dazu Auswertungen für Vertrieb, Produktion, Projektleitung und Finanzen.</p>
-        <button class="mehr" type="button" data-fenster="fachsoftware" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über Fachsoftware</span></button>
+        <button class="mehr" type="button" data-fenster="fachsoftware" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über individuelle Softwarelösungen</span></button>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5.500" r="1.800"/><circle cx="19.500" cy="5.500" r="1.800"/><circle cx="4.500" cy="18.500" r="1.800"/><circle cx="19.500" cy="18.500" r="1.800"/><path d="M6 6.700 9.700 10M18 6.700 14.300 10M6 17.300 9.700 14M18 17.300 14.300 14"/></svg>
@@ -415,7 +424,7 @@
     <div class="tafel">
     <div class="gruppe">
       <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5.500" r="1.800"/><circle cx="19.500" cy="5.500" r="1.800"/><circle cx="4.500" cy="18.500" r="1.800"/><circle cx="19.500" cy="18.500" r="1.800"/><path d="M6 6.700 9.700 10M18 6.700 14.300 10M6 17.300 9.700 14M18 17.300 14.300 14"/></svg><span>Hier nimmt ein <span class="nb">KI-Agent</span> Arbeit ab</span></h3>
-      <details open>
+      <details>
         <summary><h4>Was haben wir mit dem Kunden vereinbart?</h4></summary>
         <div class="inhalt">
         <p class="kopf" aria-hidden="true">Was haben wir mit dem Kunden vereinbart?</p>
@@ -426,9 +435,20 @@
         </dl>
         </div>
       </details>
-      <details id="ki-brain-aufbau">
-        <summary><h4>Wie baut man ein KI-Brain auf?</h4></summary>
+      <details>
+        <summary><h4>Wer macht was bis wann?</h4></summary>
         <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wer macht was bis wann?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Aufgaben stecken in <span class="nb">E-Mails,</span> Notizen und Köpfen. Nach der Besprechung schreibt sie jemand zusammen, oder sie gehen unter.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Alle Aufgaben stehen in einer Übersicht, nach Projekt, Person und Bereich. Neue Aufgaben leitet der <span class="nb">KI-Agent</span> selbst aus den <span class="nb">E-Mails</span> und Besprechungs&shy;notizen im <span class="nb">KI-Brain</span> ab. Er schlägt vor, wer sie bis wann übernimmt, und Sie bestätigen.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Der <span class="nb">KI-Agent</span> bereitet Aufgaben auch vor: Der Entwurf für die Antwort liegt bereit, die passenden Unterlagen sind heraus&shy;gesucht.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Wie baut man ein KI-Brain auf?</h4></summary>
+        <div class="inhalt" id="ki-brain-aufbau">
         <p class="kopf" aria-hidden="true">Wie baut man ein KI-Brain auf?</p>
         <p class="leit">Ein <span class="nb">KI-Brain</span> ist das Gedächtnis Ihrer Firma. Es ist nur so gut wie die Daten, die Sie anschließen, und die Ordnung darin.</p>
         <dl class="wandel schritte">
@@ -453,6 +473,28 @@
         </div>
       </details>
       <details>
+        <summary><h4>Wie wird das Angebot schneller fertig?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Wie wird das Angebot schneller fertig?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Die Anfrage liegt im Postfach. Jemand sucht ein ähnliches Angebot, schlägt Artikel und Preise nach und tippt alles ins ERP. Das dauert, und der Kunde wartet.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Sie sagen dem <span class="nb">KI-Agenten:</span> „Mach aus dieser Anfrage ein Angebot.“ Er holt Kunde, Artikel und Preise aus Ihrem ERP. Das Angebot öffnet sich als kleine Anwendung direkt im Chat, als <span class="nb">MCP-App.</span> Sie ändern Mengen, prüfen Preise und legen es per Klick im ERP&nbsp;an.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Sie prüfen, statt abzutippen, und bleiben dabei in einem Fenster. Die Preise kommen aus Ihrem ERP&nbsp;und nicht von der KI.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Bei wem liegt die Rechnung?</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Bei wem liegt die Rechnung?</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Eine Rechnung kommt per <span class="nb">E-Mail,</span> wird ausgedruckt und wandert von Tisch zu Tisch. Fragt der Lieferant nach, weiß keiner, bei wem sie gerade liegt.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Der <span class="nb">KI-Agent</span> prüft jede Rechnung vorab: Passen Preise und Mengen zu Bestellung und Liefer&shy;schein? Abweichungen markiert er. Dann geht sie der Reihe nach an Projekt&shy;leiter, Geschäfts&shy;leitung und Buch&shy;haltung. Freigeben muss immer ein Mensch.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Fehler fallen vor dem Bezahlen auf. Und Sie sehen jederzeit, wo jede Rechnung steht.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
         <summary><h4>Passen CAD und ERP&nbsp;noch zusammen?</h4></summary>
         <div class="inhalt">
         <p class="kopf" aria-hidden="true">Passen CAD und ERP&nbsp;noch zusammen?</p>
@@ -470,7 +512,7 @@
         <dl class="wandel">
           <div><dt>Vorher</dt><dd>Jeden Monat trägt jemand Zahlen aus mehreren Programmen in Excel zusammen. Bis die Liste fertig ist, ist sie schon veraltet.</dd></div>
           <div class="neu"><dt>Nachher</dt><dd>Die Zahlen aus Ihren Programmen stehen live an einer Stelle. Der <span class="nb">KI-Agent</span> wertet sie aus, zeigt Abweichungen und beantwortet Ihre Rückfragen mit den Zahlen dahinter.</dd></div>
-          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Sie sehen früh, wo es klemmt, ohne Zahlen von Hand zusammenzutragen.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Sie sehen früh, wo es klemmt, ohne Zahlen von Hand zusammen&shy;zutragen.</dd></div>
         </dl>
         </div>
       </details>
@@ -480,7 +522,7 @@
         <p class="kopf" aria-hidden="true">Wie ändern wir unsere Website ohne großen Aufwand?</p>
         <dl class="wandel">
           <div><dt>Vorher</dt><dd>Für jede kleine Änderung muss jemand WordPress oder ein anderes kompliziertes System bedienen können. Also bleibt vieles liegen, und die Über&shy;setzungen fehlen.</dd></div>
-          <div class="neu"><dt>Nachher</dt><dd>Sie sagen Claude oder ChatGPT einfach: „Stell unser neues Projekt vor, hier sind Infos und Bilder.“ Der <span class="nb">KI-Agent</span> ist über eine Schnitt&shy;stelle <span class="nb">(MCP)</span> mit der Website verbunden und kennt Ihre Vorgaben für Aufbau, Bilder und Sprachen. Er erstellt den Entwurf, online geht er erst nach Ihrer Freigabe.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Sie sagen Claude oder ChatGPT einfach: „Stell unser neues Projekt vor, hier sind Infos und Bilder.“ Der <span class="nb">KI-Agent</span> ist über eine Schnitt&shy;stelle <span class="nb">(MCP)</span> mit der Website verbunden und kennt Ihre Vorgaben für Aufbau, Bilder und Sprachen. Er erstellt den Entwurf. Online geht alles erst nach Ihrer Freigabe.</dd></div>
           <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Niemand muss ein System lernen. Genauso entstehen eine Produktseite mit Video oder eine Stellen&shy;anzeige.</dd></div>
         </dl>
         </div>
@@ -496,6 +538,17 @@
           <div><dt>Vorher</dt><dd>Auf der Baustelle fehlt ein Teil. Niemand weiß, ob es noch in der Fertigung liegt oder schon verladen ist. Also wird herumtelefoniert.</dd></div>
           <div class="neu"><dt>Nachher</dt><dd>Jedes Bauteil hat seine Nummer aus dem <span class="nb">CAD-Modell.</span> In Fertigung, Verladung und Auslieferung wird es abgehakt, zum Beispiel am Handy. Büro, Werkstatt und Baustelle sehen denselben Stand.</dd></div>
           <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Ein fehlendes Teil fällt beim Verladen auf und nicht erst auf der Baustelle.</dd></div>
+        </dl>
+        </div>
+      </details>
+      <details>
+        <summary><h4>Zeiterfassung und Schichtplan</h4></summary>
+        <div class="inhalt">
+        <p class="kopf" aria-hidden="true">Zeiterfassung und Schichtplan</p>
+        <dl class="wandel">
+          <div><dt>Vorher</dt><dd>Der Schichtplan ist eine Excel-Liste, die Stunden stehen auf Zetteln. Am Monatsende tippt das Büro alles ab und sucht, wer wann wirklich gearbeitet hat.</dd></div>
+          <div class="neu"><dt>Nachher</dt><dd>Sie planen die Schichten am Bild&shy;schirm, jeder sieht seine am Handy und bucht dort Beginn, Ende und Projekt. Das System gleicht Plan und Buchungen täglich ab und meldet fehlende Zeiten, Über&shy;stunden und unbesetzte Schichten. Urlaub und Krank&shy;meldungen sind berück&shy;sichtigt.</dd></div>
+          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Abweichungen klären Sie am nächsten Tag und nicht am Monatsende. Die geprüften Stunden gehen direkt an Lohn und Projekt.</dd></div>
         </dl>
         </div>
       </details>
@@ -518,17 +571,6 @@
           <div><dt>Vorher</dt><dd>Artikel, Preise und Bestände stehen im ERP&nbsp;und werden für die Website noch einmal von Hand eingetragen. Ändert sich ein Preis, steht online oft noch der alte.</dd></div>
           <div class="neu"><dt>Nachher</dt><dd>Eine Schnitt&shy;stelle übernimmt Artikel, Preise, Bestände und Bilder regelmäßig aus dem ERP. Sie legen fest, was online erscheint, und pflegen Ihre Artikel nur noch an einer Stelle.</dd></div>
           <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Ihre Kunden sehen aktuelle Angaben, und doppelte Pflege fällt weg.</dd></div>
-        </dl>
-        </div>
-      </details>
-      <details>
-        <summary><h4>Neue Maße, und das Angebot beginnt von vorn</h4></summary>
-        <div class="inhalt">
-        <p class="kopf" aria-hidden="true">Neue Maße, und das Angebot beginnt von vorn</p>
-        <dl class="wandel">
-          <div><dt>Vorher</dt><dd>Der Kunde möchte das Gebäude zwei Meter länger. Der Vertrieb muss im Büro nachfragen, und der Kunde wartet auf ein neues Angebot.</dd></div>
-          <div class="neu"><dt>Nachher</dt><dd>Der Vertrieb ändert die Länge im <span class="nb">3D-Konfigurator,</span> und der Kunde sieht das neue Modell sofort. Aus denselben Angaben entstehen das Angebot und die Daten für Ihr CAD.</dd></div>
-          <div class="nutzen"><dt>Ihr Vorteil</dt><dd>Der Kunde bekommt sein Angebot schneller, und im Büro muss niemand alles neu eingeben.</dd></div>
         </dl>
         </div>
       </details>
@@ -561,7 +603,7 @@
       /* Verweis von einem Beispiel zum nächsten: öffnen und dorthin springen */
       tafel.querySelectorAll('.weiter a').forEach(function (a) {
         a.addEventListener('click', function (e) {
-          var d = document.getElementById(a.hash.slice(1));
+          var d = document.getElementById(a.hash.slice(1)).closest('details');
           e.preventDefault();
           if (breit.matches) nur(d); else d.open = true;
           d.querySelector('summary').focus({ preventScroll: true });
@@ -636,7 +678,7 @@
 <dialog id="fachsoftware" aria-labelledby="fachsoftware-titel">
   <div class="fenster">
     <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <h2 class="wide" id="fachsoftware-titel">Fach&shy;software</h2>
+    <h2 class="wide" id="fachsoftware-titel">Individuelle <span style="display: inline-block; max-width: 100%">Software&shy;lösung</span></h2>
     <p>Ein Programm, das zu Ihrem Ablauf passt. Es begleitet einen Auftrag von der ersten Anfrage bis zur Aus&shy;lieferung, und alle arbeiten mit demselben Stand.</p>
     <ul role="list">
       <li>Angebote, Projekte und Aufträge an einer Stelle</li>
@@ -644,7 +686,7 @@
       <li>Aus&shy;wertungen für Vertrieb, Produktion, Projekt&shy;leitung und Finanzen</li>
       <li>Excel-Listen Schritt für Schritt ablösen</li>
     </ul>
-    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20Fachsoftware">info@smart-power.be</a></p>
+    <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20Individuelle%20Softwarel%C3%B6sung">info@smart-power.be</a></p>
   </div>
 </dialog>
 <dialog id="ki-brain" aria-labelledby="ki-brain-titel">
