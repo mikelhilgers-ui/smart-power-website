@@ -178,13 +178,7 @@
   .zusagen li::before { content: ""; position: absolute; left: 5px; top: 3px; width: 8px; height: 14px; border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
   .arbeit .zusagen h3 { font-size: 1.0625rem; }
   @media (min-width: 44em) {
-    .arbeit .zusagen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (min-width: 44em) and (max-width: 64em) {
-    /* Häkchen vor dem Titel, Text darunter bündig; Titel und Texte liegen spaltenweise auf einer Höhe */
-    .arbeit .zusagen { row-gap: 0; }
-    .zusagen li { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding: 0; }
-    .arbeit .zusagen h3 { padding-left: 28px; }
+    .arbeit .zusagen { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   }
   @media (min-width: 64.01em) {
     .ablauf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spalt); margin-top: 32px; }
@@ -364,7 +358,7 @@
   <main>
   <div class="hero">
     <div class="h-box"><p class="fuer">Ihr Ansprech&shy;partner in Ostbelgien <span class="nb">und Luxemburg</span></p><h1 class="wide">Digitalisierung<br><span>nach Maß</span></h1></div>
-    <p class="lead">Ich entwickle Software, die Ihrem Betrieb Arbeit abnimmt: individuelle Softwarelösungen und Websites, Schnittstellen zwischen Ihren Programmen und KI dort, wo sie sich lohnt.</p>
+    <p class="lead">Ich entwickle Software, Websites und <span class="nb">KI-Lösungen,</span> die Ihrem Betrieb Arbeit abnehmen. Das muss kein großes Projekt sein: Gerade in kleinen Betrieben bringt oft schon eine einfache Lösung spürbar etwas.</p>
     <figure class="person">
       <img src="portraet.jpg" width="400" height="500" alt="Michael Hilgers, lächelnd">
       <figcaption><b>Michael Hilgers</b><small>Software&shy;entwickler</small><small class="jahre">20&nbsp;Jahre Software&shy;entwicklung</small><small class="jahre">Über 10&nbsp;Jahre in der <span class="nb">Geschäfts&shy;führung</span></small></figcaption>
@@ -377,12 +371,12 @@
 
   <section class="leist" aria-labelledby="leistungen">
     <h2 class="wide" id="leistungen">Leis&shy;tungen</h2>
-    <p class="weg">Oft sind nicht die einzelnen Programme das Problem, sondern die fehlende Verbindung dazwischen: Angaben werden mehrfach eingegeben, Listen von Hand abgeglichen, Auskünfte zusammengesucht. Dort setze ich an.</p>
+    <p class="weg">Ob Handwerk, Einzelhandel, Dienstleister oder Mittelstand: Oft sind nicht die einzelnen Programme das Problem, sondern die fehlende Verbindung dazwischen: Angaben werden mehrfach eingegeben, Listen von Hand abgeglichen, Auskünfte zusammengesucht. Dort setze ich an.</p>
     <ul role="list">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
         <h3>Individuelle Software&shy;lösung</h3>
-        <p>Durchgängige Programme von der Anfrage bis zur Auslieferung, dazu Auswertungen für Vertrieb, Produktion, Projektleitung und Finanzen.</p>
+        <p>Vom kleinen Werkzeug für eine einzelne Aufgabe bis zum durchgängigen Programm, das einen Auftrag von der Anfrage bis zur Auslieferung begleitet.</p>
         <button class="mehr" type="button" data-fenster="fachsoftware" aria-haspopup="dialog" hidden>Mehr erfahren<span class="vh"> über individuelle Softwarelösungen</span></button>
       </li>
       <li>
@@ -668,25 +662,29 @@
       </li>
       <li>
         <h3>Klein anfangen</h3>
-        <p>Wir starten mit einem Teil, den Ihr Team im Alltag ausprobiert. So sehen Sie früh, ob es passt.</p>
+        <p>Wir beginnen mit einem konkreten Problem und einem überschaubaren ersten Schritt. Ihr Team probiert ihn im Alltag aus, und Sie sehen früh, ob es passt.</p>
       </li>
       <li>
         <h3>Einweisen und ausbauen</h3>
-        <p>Ihr Team wird eingewiesen. Was sich bewährt, bauen wir Schritt für Schritt aus.</p>
+        <p>Ich weise Ihr Team ein und bilde auf Wunsch Mitarbeiter aus, die Verwaltung und Wartung später selbst übernehmen. Was sich bewährt, bauen wir aus.</p>
       </li>
     </ol>
     <ul class="zusagen" role="list" aria-label="Meine Zusagen">
       <li>
         <h3>Es gehört Ihnen</h3>
-        <p>Was ich für Sie entwickle, bekommen Sie samt Quellcode und Dokumen&shy;tation.</p>
+        <p>Die für Sie entwickelte Software gehört Ihnen. Sie bekommen den Quellcode, die Dokumen&shy;tation und eine verständliche Betriebs&shy;anleitung.</p>
       </li>
       <li>
         <h3>Ihre Daten, Ihre Wahl</h3>
-        <p>Sie entscheiden, ob Ihre Daten bei Ihnen im Haus oder auf Servern in Europa liegen und welche davon eine KI sehen darf.</p>
+        <p>Das System läuft auf Wunsch in Ihrer eigenen IT oder auf Servern in Europa. Sie entscheiden, welche Daten eine KI sehen darf.</p>
       </li>
       <li>
         <h3>Ihr Betrieb läuft weiter</h3>
         <p>Umgestellt wird schrittweise, während Sie normal weiterarbeiten.</p>
+      </li>
+      <li>
+        <h3>Sie bleiben unabhängig</h3>
+        <p>Ihr Team betreut das System selbst, wir teilen uns die Aufgaben, oder ich übernehme die Technik ganz. Sie entscheiden, wie viel Unterstützung Sie brauchen. Wer sich um Updates, Sicherheit und Daten&shy;sicherung kümmert, vereinbaren wir klar.</p>
       </li>
     </ul>
   </section>
@@ -698,7 +696,7 @@
   </section>
   <section class="kontakt" aria-labelledby="kontakt-titel">
     <h2 class="wide" id="kontakt-titel">Sprechen wir über <span class="nb">Ihr Vor&shy;haben.</span></h2>
-    <p class="weg">Am liebsten persönlich, bei Ihnen im Betrieb. Ich begleite Sie vom ersten Gespräch bis zum laufenden Betrieb.</p>
+    <p class="weg">Das Erstgespräch ist persönlich und unverbindlich, am liebsten bei Ihnen im Betrieb. Ein konkretes Problem aus Ihrem Alltag reicht als Anfang.</p>
     <p class="wege"><a class="btn" href="mailto:info@smart-power.be?subject=Anfrage">Kontakt</a> <a class="link" href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a></p>
   </section>
   </div>
