@@ -95,6 +95,10 @@
   /* Leistungen: Karten mit Symbolen */
   .leist, .praxis, .arbeit, .ueber { padding-block: var(--luft); }
   .ueber .weg + .weg { margin-top: .85em; }
+  .jetzt { margin-top: 22px; padding-left: 18px; border-left: 3px solid var(--green); max-width: 34em; }
+  .jetzt h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+  .jetzt p { margin-top: 6px; color: var(--text); font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+  @media (min-width: 60em) { .einstieg { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; } .einstieg .jetzt { margin-top: clamp(12px, 1.6vw, 18px); } }
   /* Abschnitte wechseln den Grund; die Farbe läuft über die ganze Fensterbreite */
   .leist, .arbeit { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
   .leist > h2, .ueber h2, .arbeit h2, .kontakt h2, .praxis h2 { font-size: clamp(1.625rem, 2.8vw, 2.25rem); line-height: 1.12; }
@@ -372,7 +376,13 @@
 
   <section class="leist" aria-labelledby="leistungen">
     <h2 class="wide" id="leistungen">Leis&shy;tungen</h2>
+    <div class="einstieg">
     <p class="weg">Ob Handwerk, Einzelhandel, Dienstleister oder Mittelstand: Oft fehlt nur die Verbindung zwischen den Programmen. Dann werden Angaben mehrfach eingegeben, Listen von Hand abgeglichen und Auskünfte zusammengesucht. Dort setze ich an.</p>
+    <div class="jetzt">
+      <h3>Warum gerade jetzt?</h3>
+      <p>Eigene Software und verbundene Systeme lohnten sich lange fast nur für große Firmen. Für kleine Betriebe war die Umsetzung zu aufwendig und zu teuer. Mit KI lässt sich vieles heute deutlich schneller entwickeln und einführen. Davon können jetzt auch kleine Betriebe profitieren.</p>
+    </div>
+    </div>
     <ul role="list">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
