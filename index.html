@@ -61,10 +61,6 @@
   .top b { font-size: 1.1875rem; }
   .marke { display: inline-flex; align-items: center; gap: 10px; }
   .marke svg { flex: none; width: 25px; height: auto; fill: var(--green); }
-  .top p { display: flex; gap: 24px; color: var(--muted); font-size: .9375rem; }
-  .top a { padding-block: 11px; margin-block: -11px; color: var(--ink); font-weight: 500; text-decoration: none; }
-  .top a { text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color .15s, color .12s; }
-  .top a:active { color: var(--green); }
 
   .hero {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr;
@@ -115,6 +111,9 @@
   .mehr[hidden] { display: none; }
   .mehr:focus-visible, .zu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   dialog { width: min(100% - 2 * var(--pad), 600px); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 6px; background: #fff; color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+  .fenster h3 { margin-top: 24px; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+  .fenster h3 + p { margin-top: 6px; }
+  .fenster p:not(.frage) .link { display: inline; min-width: 0; overflow-wrap: anywhere; color: var(--green); }
   dialog::backdrop { background: rgb(18 25 22 / .6); }
   .fenster { padding: clamp(24px, 4vw, 44px); }
   .fenster h2 { padding-right: 52px; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
@@ -138,6 +137,14 @@
   .praxis details[open] summary::after { background-size: 100% 2px, 0 0; }
   .weitere { display: none; }
   .praxis h4 { min-width: 0; text-wrap: balance; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+  .post { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: 4px; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
+  .post svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s; }
+  .post:active { background: var(--green); border-color: var(--green); color: #fff; }
+  .post:active svg { stroke: #fff; }
+  .langform { display: none; }
+  @media (max-width: 22em) { .kurzform { display: none; } }
+  @media (min-width: 40em) { .kurzform { display: none; } .langform { display: inline; } }
+  @media (hover: hover) { .post:hover { background: var(--green); border-color: var(--green); color: #fff; } .post:hover svg { stroke: #fff; } }
   .kopf { display: none; }
   .inhalt { padding-block: 4px 26px; }
   .wandel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -206,7 +213,6 @@
   .fuss a:focus-visible { outline-color: #fff; }
 
   @media (max-width: 51.25em) {
-    .top a { display: none; }
     .hero { display: block; padding-block: 28px 44px; }
     .person { display: flex; align-items: center; gap: 16px; width: auto; margin: 26px 0 0; }
     .person img { width: 92px; flex: none; }
@@ -265,7 +271,6 @@
 
   /* Rückmeldung bei Mauszeiger, nur wo es einen gibt, damit nach dem Antippen nichts hängen bleibt */
   @media (hover: hover) {
-    .top a:hover { text-decoration-color: currentColor; }
     .mehr:hover { text-decoration-color: currentColor; }
     .zu:hover { background: var(--line); }
     .praxis summary:hover { color: var(--green); }
@@ -346,13 +351,14 @@
     .leist, .arbeit { background: none; box-shadow: none; clip-path: none; } h2, h3, .vor { break-after: avoid; } .mehr { display: none; } .btn.primary { background: none !important; color: var(--ink) !important; } .leist li, .praxis details, .arbeit li, .kontakt { break-inside: avoid; } .praxis details::details-content { content-visibility: visible; } .fuss, .fuss *, .kontakt, .kontakt *, .ablauf li::before { background: none !important; color: var(--ink) !important; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<noscript><style>#datenschutz:target { display: block; }</style></noscript>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
     <b class="wide marke"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 0h8L8 20H0z"/><path d="M22 0h8l-9 20h-8z"/></svg>Smart Power</b>
-    <p><span>St. Vith, Ostbelgien</span> <a href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a></p>
+    <a class="post" href="mailto:info@smart-power.be?subject=Anfrage" aria-label="E-Mail an info@smart-power.be"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span class="kurzform">E-Mail</span><span class="langform">info@smart-power.be</span></a>
   </header>
 
   <main>
@@ -702,8 +708,8 @@
 
 <footer class="fuss">
   <div class="wrap">
-    <address><b>Smart Power GmbH</b><br>Mühlenweg 11, <span class="nb">4780 St. Vith, Belgien</span><br>Unternehmens&shy;nummer <span class="nb">BE 0777.644.149</span></address>
-    <p><a class="link" href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a> <a class="link" href="https://www.linkedin.com/in/michael-hilgers-6354a4143/" rel="me noopener">LinkedIn</a></p>
+    <address><b>Smart Power GmbH</b><br>Mühlenweg 11, <span class="nb">4780 St. Vith, Belgien</span><br>Unternehmens&shy;nummer <span class="nb">BE 0777.644.149</span>, <span class="nb">RJP Eupen</span></address>
+    <p><a class="link" href="mailto:info@smart-power.be?subject=Anfrage">info@smart-power.be</a> <a class="link" href="https://www.linkedin.com/in/michael-hilgers-6354a4143/" rel="me noopener">LinkedIn</a> <a class="link" href="#datenschutz" data-fenster="datenschutz" aria-haspopup="dialog">Datenschutz</a></p>
   </div>
 </footer>
 
@@ -794,14 +800,32 @@
     <p class="frage">Fragen dazu? <a class="link" href="mailto:info@smart-power.be?subject=Anfrage%20KI-Schulungen">info@smart-power.be</a></p>
   </div>
 </dialog>
+<dialog id="datenschutz" aria-labelledby="datenschutz-titel">
+  <div class="fenster">
+    <button class="zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 class="wide" id="datenschutz-titel">Daten&shy;schutz</h2>
+    <p>Diese Website setzt keine Cookies, zählt keine Besucher und lädt nichts von anderen Anbietern nach.</p>
+    <h3>Wer ist verantwortlich?</h3>
+    <p>Smart Power GmbH, Michael Hilgers, Mühlenweg 11, 4780 St. Vith, Belgien, <a class="link" href="mailto:info@smart-power.be?subject=Datenschutz">info@smart-power.be</a></p>
+    <h3>Wenn Sie die Seite aufrufen</h3>
+    <p>Die Seite liegt bei GitHub, einem Unternehmen von Microsoft in den USA. GitHub speichert Ihre IP-Adresse, um den Dienst zu schützen. Grundlage ist mein berechtigtes Interesse an einer sicheren Website (Art. 6 Abs. 1 f DSGVO). Mehr dazu in der <a class="link" href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Daten&shy;schutz&shy;erklärung von GitHub</a>.</p>
+    <h3>Wenn Sie mir schreiben</h3>
+    <p>Ich nutze Ihre Angaben, um Ihre Anfrage zu beantworten und ein Angebot vorzubereiten (Art. 6 Abs. 1 b und f DSGVO). Die Mails liegen bei Microsoft 365. Beim Sortieren hilft mir eine KI von Anthropic aus den USA. Ich verkaufe Ihre Daten nicht und nutze sie nicht für Werbung.</p>
+    <p>Ich lösche Ihre Angaben, wenn ich sie nicht mehr brauche. Rechnungen und andere Geschäfts&shy;unterlagen muss ich so lange aufbewahren, wie es das Gesetz verlangt.</p>
+    <h3>Ihre Rechte</h3>
+    <p>Sie können Auskunft verlangen, Ihre Daten berichtigen, löschen, einschränken oder übertragen lassen und der Nutzung wider&shy;sprechen. Eine kurze Mail genügt. Beschweren können Sie sich auch bei der belgischen Daten&shy;schutz&shy;behörde, Rue de la Presse 35, 1000 Brüssel.</p>
+    <p>Stand: Dezember 2026</p>
+  </div>
+</dialog>
 <script>
   (function () {
     if (!window.HTMLDialogElement) return;
     var seite = document.documentElement;
-    document.querySelectorAll('.mehr').forEach(function (knopf) {
+    document.querySelectorAll('[data-fenster]').forEach(function (knopf) {
       var fenster = document.getElementById(knopf.dataset.fenster);
       knopf.hidden = false;
-      knopf.addEventListener('click', function () {
+      knopf.addEventListener('click', function (e) {
+        e.preventDefault();
         document.body.style.paddingRight = innerWidth - seite.clientWidth + 'px';
         seite.style.overflow = 'hidden';
         fenster.showModal();
@@ -814,6 +838,7 @@
         seite.style.overflow = document.body.style.paddingRight = '';
       });
     });
+    if (location.hash === '#datenschutz') document.querySelector('[data-fenster="datenschutz"]').click();
   })();
 </script>
 <script>
