@@ -194,8 +194,9 @@
   .paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(40px, 6vw, 88px); }
   .weg { margin-top: clamp(12px, 1.6vw, 18px); max-width: 34em; color: var(--text); font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
   .kontakt { display: flex; flex-direction: column; align-items: flex-start; margin-block: var(--luft); padding: clamp(26px, 3vw, 40px); border-radius: 6px; background: var(--green); color: #fff; }
+  .paar .kontakt { grid-column: 1 / -1; margin-top: 0; }
   .kontakt > * { max-width: 100%; }
-  .kontakt .weg { color: #fff; }
+  .kontakt .weg { max-width: 34em; color: #fff; }
   .kontakt .btn { background: #fff; border-color: #fff; }
   .wege { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: auto; }
   .wege .link { min-width: 0; overflow-wrap: anywhere; }
@@ -219,7 +220,7 @@
     .leist ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .paar { grid-template-columns: minmax(0, 1fr); }
     h1 { font-size: min(11.00cqi, 4rem); }
-    .paar .ueber { padding-bottom: 0; } .kontakt { margin-top: 34px; }
+    .paar .ueber { padding-bottom: 0; } .paar .ziel { padding-top: 34px; } .paar .kontakt { margin-top: 34px; }
     .leist li { padding: 18px; }
   }
 
@@ -707,6 +708,12 @@
     <p class="weg">Deshalb kenne ich beide Seiten: Ich weiß, was mit Software und KI möglich ist und wie der Alltag in einer Firma aussieht, von der Anfrage über Planung und Produktion bis zur Auslieferung.</p>
     <p class="weg">Meine Stärke liegt darin, betriebliche Zusammenhänge schnell zu verstehen, Probleme zu erkennen und daraus einfache, wirtschaftlich sinnvolle Lösungen zu entwickeln.</p>
     <p class="weg">Bei mir sprechen Sie direkt mit demjenigen, der Ihr Problem versteht, die Lösung konzipiert und umsetzt.</p>
+  </section>
+  <section class="ueber ziel" aria-labelledby="mein-ziel">
+    <h2 class="wide" id="mein-ziel">Mein Ziel</h2>
+    <p class="weg">Ich möchte Unternehmen dabei unterstützen, neue technologische Entwicklungen wirtschaftlich für sich zu nutzen, heute und in Zukunft.</p>
+    <p class="weg">Dabei geht es nicht darum, jedem technischen Trend zu folgen, sondern zu erkennen, welche Technologien Ihrem Unternehmen tatsächlich einen Mehrwert bringen.</p>
+    <p class="weg">Mit Smart&nbsp;Power möchte ich Sie auf diesem Weg langfristig begleiten: persönlich, unabhängig und praxisnah.</p>
   </section>
   <section class="kontakt" aria-labelledby="kontakt-titel">
     <h2 class="wide" id="kontakt-titel">Sprechen wir über <span class="nb">Ihr Vor&shy;haben.</span></h2>
