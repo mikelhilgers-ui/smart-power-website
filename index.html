@@ -198,6 +198,8 @@
   .paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(40px, 6vw, 88px); }
   .weg { margin-top: clamp(12px, 1.6vw, 18px); max-width: 34em; color: var(--text); font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
   .kontakt { display: flex; flex-direction: column; align-items: flex-start; margin-block: var(--luft); padding: clamp(26px, 3vw, 40px); border-radius: 6px; background: var(--green); color: #fff; }
+  .kontakt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='%23fff' fill-opacity='.08'%3E%3Cpath d='M9 0h8L8 20H0zM22 0h8l-9 20h-8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right clamp(-40px, -2vw, -10px) center; background-size: auto 100%; } /* die zwei Striche des Logos */
+  @media (max-width: 52em) { .kontakt { background-position: right -14px bottom; background-size: auto 34%; } } /* schmal: neben dem Knopf statt hinter dem Text */
   .paar .kontakt { grid-column: 1 / -1; margin-top: 0; }
   .kontakt > * { max-width: 100%; }
   .kontakt .weg { max-width: 34em; color: #fff; }
