@@ -917,6 +917,7 @@
     if (signal) stand.textContent = 'Ihr Browser meldet „Nicht verfolgen“. Sie werden nicht mitgezählt.';
     else try { localStorage.getItem(AUS); knopf.hidden = false; zeigen(); } catch (e) { signal = true; /* Speicher gesperrt: Widerspruch nicht möglich, also nicht zählen */ stand.textContent = 'Ihr Browser speichert nichts. Sie werden nicht mitgezählt.'; }
     knopf.addEventListener('click', function () {
+      signal = false;
       try { if (aus()) localStorage.removeItem(AUS); else localStorage.setItem(AUS, '1'); } catch (e) { stand.textContent = 'Ihr Browser kann das nicht speichern. Bitte schreiben Sie mir.'; return; }
       zeigen();
     });
@@ -924,7 +925,12 @@
     var post = '';
     try {
       var adresse = new URL(location.href), von = (adresse.searchParams.get('von') || '').toLowerCase();
-      if (/^[a-z0-9-]{1,30}$/.test(von)) post = von;
+      if (von === 'test') { /* eigene Geräte und Agenten: einmal ?von=test öffnen, danach zählt dieser Browser nie */
+        try { localStorage.setItem(AUS, '1'); zeigen(); } catch (e) { /* dann wenigstens dieser Aufruf nicht */ }
+        signal = true;
+        document.querySelector('[data-fenster="datenschutz"]').click();
+        stand.scrollIntoView({ block: 'center' });
+      } else if (/^[a-z0-9-]{1,30}$/.test(von)) post = von;
       if (adresse.searchParams.has('von')) { /* wer den Link weitergibt, soll nicht als Besucher des Posts zählen */
         adresse.searchParams.delete('von');
         history.replaceState(history.state, '', adresse.pathname + adresse.search + adresse.hash);
