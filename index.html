@@ -200,6 +200,7 @@
   .kontakt { display: flex; flex-direction: column; align-items: flex-start; margin-block: var(--luft); padding: clamp(26px, 3vw, 40px); border-radius: 6px; background: var(--green); color: #fff; }
   .kontakt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20' fill='%23fff' fill-opacity='.08'%3E%3Cpath d='M9 0h8L8 20H0zM22 0h8l-9 20h-8z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right clamp(-40px, -2vw, -10px) center; background-size: auto 100%; } /* die zwei Striche des Logos */
   @media (max-width: 52em) { .kontakt { background-position: right -14px bottom; background-size: auto 34%; } } /* schmal: neben dem Knopf statt hinter dem Text */
+  .testhinweis { position: fixed; z-index: 9; inset: auto 16px 20px; width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 12px 18px; border-radius: 6px; background: var(--ink); color: #fff; }
   .paar .kontakt { grid-column: 1 / -1; margin-top: 0; }
   .kontakt > * { max-width: 100%; }
   .kontakt .weg { max-width: 34em; color: #fff; }
@@ -930,8 +931,11 @@
       if (von === 'test') { /* eigene Geräte und Agenten: einmal ?von=test öffnen, danach zählt dieser Browser nie */
         try { localStorage.setItem(AUS, '1'); zeigen(); } catch (e) { /* dann wenigstens dieser Aufruf nicht */ }
         signal = true;
-        document.querySelector('[data-fenster="datenschutz"]').click();
-        stand.scrollIntoView({ block: 'center' });
+        var hinweis = document.createElement('p'); /* kurze Bestätigung, kein Fenster */
+        hinweis.className = 'testhinweis'; hinweis.setAttribute('role', 'status');
+        hinweis.textContent = aus() ? 'Dieser Browser wird nicht mitgezählt.' : 'Ihr Browser kann das nicht speichern.';
+        document.body.appendChild(hinweis);
+        setTimeout(function () { hinweis.remove(); }, 5000);
       } else if (/^[a-z0-9-]{1,30}$/.test(von)) post = von;
       if (adresse.searchParams.has('von')) { /* wer den Link weitergibt, soll nicht als Besucher des Posts zählen */
         adresse.searchParams.delete('von');
